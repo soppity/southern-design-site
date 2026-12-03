@@ -15,7 +15,7 @@ ROBOTS_META = "" if LIVE else '\n<meta name="robots" content="noindex, nofollow"
 SITE = "https://www.southerndesign.com/"
 OUT = "../site"
 DATE = "2026-10-01"
-PHONE, TEL = "877-917-8677", "+18779178677"
+PHONE, TEL = "(877) 91-PUMPS", "+18779178677"
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/assets")
 
 concept = open("home-template.html").read()
@@ -440,8 +440,8 @@ ST_WHERE = {"ar": "across Arkansas, from its corporate office in El Dorado",
             "md": "across Maryland, Washington DC and Delaware, from its East Coast office in Millersville, between Baltimore and Annapolis",
             "va": "across Virginia, North Carolina and South Carolina, through its regional specialists"}
 ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (870) 725-2588.",
-                 "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call 877-917-8677.",
-                 "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call 877-917-8677."}
+                 "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call (877) 91-PUMPS.",
+                 "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call (877) 91-PUMPS."}
 ST_CAT = {  # title, h1, plural noun for the FAQ, search it answers
  "pumps": ("Industrial Pump Distributor in {t}", "Industrial pump supplier and distributor in {n}", "pump", "pump distributor {s}"),
  "seals": ("Mechanical Seal Distributor in {t}", "Mechanical seal supplier and distributor in {n}", "mechanical seal", "mechanical seal distributor {s}"),
@@ -575,7 +575,7 @@ body = f'''<div class="contact-grid">{form_html}
 <h2>Virginia and the Carolinas</h2><address>Regional specialists<br><a href="tel:{TEL}">{PHONE}</a></address>
 <h2>Email</h2><address><a href="mailto:info@southerndesign.com">info@southerndesign.com</a></address>
 </div></div>'''
-write(path, "Request a Quote or Service | Southern Design", "Request a quote for a pump, seal or valve, arrange a repair, or ask a reliability specialist for help. Call 877-917-8677 if equipment is down.",
+write(path, "Request a Quote or Service | Southern Design", "Request a quote for a pump, seal or valve, arrange a repair, or ask a reliability specialist for help. Call (877) 91-PUMPS if equipment is down.",
       inner(path, crumbs, "Tell us what you need", f'Six fields. It goes to the specialist for your state, not a general inbox. If equipment is down, call <a href="tel:{TEL}">{PHONE}</a>.', body, ""), [ORG, {"@type": "ContactPage", "url": SITE + path}, crumbs_schema(crumbs)], "Contact", "Southern Design contact")
 
 # Thank-you page: the live enquiry form redirects here after a successful submission.
