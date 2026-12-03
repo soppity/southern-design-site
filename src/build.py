@@ -649,6 +649,8 @@ json.dump([{k: e[k] for k in "tkushw"} for e in INDEX], open(OUT + "/assets/sear
 if os.path.isdir("logos") and os.listdir("logos"):
     shutil.copytree("logos", OUT + "/assets/brands")
 
+# IndexNow key file: lets Bing/Yandex accept instant recrawl pings (OpenSEO)
+open(OUT + "/41ee29737968487e83a0d38e75028f43.txt", "w").write("41ee29737968487e83a0d38e75028f43")
 PAGES.sort(key=lambda p: (p["url"].count("/"), p["url"]))
 open(OUT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p['url'][1:]}</loc><lastmod>{DATE}</lastmod></url>\n" for p in PAGES) + "</urlset>\n")
 CACHE = "/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/site.js\n  Cache-Control: public, max-age=31536000, immutable\n/assets/logo.svg\n  Cache-Control: public, max-age=31536000, immutable\n/assets/brands/*\n  Cache-Control: public, max-age=2592000\n"
