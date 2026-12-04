@@ -530,4 +530,130 @@ dict(
  services=["mechanical-seal-repair", "field-service"],
  brands=["john-crane", "ppc", "safematic"],
 ),
+dict(
+ slug="mechanical-seal-cross-reference",
+ h1="Mechanical seal cross reference: how to identify a replacement seal",
+ title="Mechanical Seal Cross Reference: Find a Replacement",
+ meta="How to cross reference a mechanical seal: by pump model, by John Crane type number, or by shaft size and materials. What to measure and what to send.",
+ query="mechanical seal cross reference / us seal cross reference",
+ nav="Seal cross reference",
+ short="A replacement mechanical seal is identified in one of three ways, in this order: the pump maker's part number or the pump model, the seal type and size (John Crane type numbers are the common language), or measurements taken from the old seal and the pump. Type alone is not enough. The shaft size, the face and elastomer materials, and the seat style also have to match the pump and the liquid.",
+ table=("Three ways to cross reference a seal", ["Start from", "What you need", "How reliable it is"], [
+  ["The pump", "Pump make, model and size, or the pump maker's seal part number", "Best. The seal is matched to the pump as built, provided the pump has not been modified."],
+  ["The seal type", "Maker and type number, such as John Crane Type 1, 2 or 21, plus the shaft size", "Good. Other makers build seals to the same dimensions and list them against these type numbers."],
+  ["Measurements", "Shaft diameter, seal working length, seat outside diameter and thickness, and the materials", "Works when nothing can be read. Needs careful measuring and a photograph."],
+ ]),
+ sections=[
+  ("Why John Crane type numbers are used", [
+   "Many standard pumps were designed around a small number of John Crane component seals, so those type numbers became shorthand across the industry. Other seal makers publish their own equivalents. [[manufacturers/us-seal/|U.S. Seal Mfg.]], for example, lists its Type E against the John Crane Type 1 and its Type D against the Type 2. An equivalent seal fits the same shaft and seal chamber. Its materials still have to be chosen for the liquid.",
+   ["Type 1: elastomer bellows seal, a long-standing general-duty design", "Type 2: a shorter elastomer bellows seal for pumps with less room", "Type 21: a compact elastomer bellows seal, common on smaller pumps"],
+  ]),
+  ("What to read and measure", [
+   ("ol", ["Read the pump nameplate: make, model, size and serial number.", "Look for a part number on the old seal or in the pump's parts list.", "Measure the shaft or sleeve diameter where the seal sits.", "Note the seat (stationary ring) style: a cup-mounted seat, an O-ring seat or a clamped seat.", "Measure the seat's outside diameter and thickness, and the seal's working length.", "Photograph the old seal, both faces and the seat."]),
+  ]),
+  ("Materials matter as much as the type", [
+   "Two seals of the same type and size can be built from different materials. A material code describes the faces, the elastomer and the metal parts. Carbon against ceramic with a general-purpose elastomer suits clean water. Silicon carbide faces and a chemical-resistant elastomer suit abrasive or aggressive liquids. A seal that fits but is made of the wrong materials is a common cause of [[problems/mechanical-seal-keeps-failing/|repeat seal failures]].",
+  ]),
+  ("When a like-for-like replacement is the wrong answer", [
+   "If the seal being replaced failed early, replacing it with the same thing repeats the failure. That is the moment to look at a different seal: a cartridge seal in place of a component seal, a different face material, or a double seal. See [[problems/types-of-mechanical-seals/|types of mechanical seal]].",
+  ]),
+  ("What to send us", [
+   ["Pump make, model and size, and the service it is in", "Any part number from the seal or the pump's parts list", "Shaft or sleeve diameter", "The liquid, its temperature and pressure", "A photograph of the old seal and seat", "How long the last seal ran"],
+   "Southern Design supplies seals from the manufacturers on its line card and offers [[services/mechanical-seal-repair/|seal repair and exchange programs]].",
+  ]),
+ ],
+ faq=[
+  ("How do I cross reference a mechanical seal?", "Start with the pump make and model or the pump maker's part number. If that is not available, use the seal maker's type number and the shaft size. If nothing can be read, measure the shaft, the seal working length and the seat."),
+  ("Can I replace a John Crane seal with another make?", "Often, yes. Other makers build seals to the same dimensions as common John Crane types. The size and the materials must match the pump and the liquid."),
+  ("What do the letters in a seal material code mean?", "They describe the face materials, the elastomer and the metal parts. Each maker has its own code, so read it against that maker's catalog."),
+  ("Is the shaft size enough to order a seal?", "No. Seals of the same shaft size differ in type, working length, seat style and materials."),
+ ],
+ services=["mechanical-seal-repair", "pump-repair"],
+ brands=["us-seal", "john-crane", "ppc"],
+),
+dict(
+ slug="mag-drive-vs-mechanical-seal-pump",
+ h1="Mag-drive vs mechanical seal pump: which to choose",
+ title="Mag-Drive vs Mechanical Seal Pump: Which to Choose",
+ meta="Mag-drive (sealless) pumps compared with mechanically sealed pumps: leakage, dry running, solids, efficiency, cost and upkeep, and which suits which liquid.",
+ query="mag drive vs mechanical seal pump / sealless vs sealed pump",
+ nav="Mag-drive vs sealed pump",
+ short="A mag-drive pump has no shaft seal, so it cannot leak along the shaft. That makes it the usual choice for liquids that must not escape: toxic, corrosive, flammable or costly ones. A mechanically sealed pump tolerates solids, upset conditions and short dry runs better, is more efficient and costs less to buy. Choose mag-drive when the cost of a leak is high and the liquid is clean. Choose a sealed pump when the liquid carries solids or the pump may run dry.",
+ table=("Mag-drive and sealed pumps compared", ["", "Mag-drive (sealless) pump", "Mechanically sealed pump"], [
+  ["Leakage", "None along the shaft. The liquid is held inside a containment shell.", "A working seal passes a trace of vapor. A failed seal leaks liquid."],
+  ["Dry running", "Poor. Internal bearings are cooled by the liquid and can fail in seconds to minutes.", "Poor for a single seal, better with a double seal and barrier fluid."],
+  ["Solids", "Limited. Solids wear the internal bearings and can block the cooling path.", "Better, with the right seal faces and flush."],
+  ["Efficiency", "A few points lower, from magnetic coupling and internal circulation losses.", "Higher."],
+  ["Purchase cost", "Higher.", "Lower for a single seal. A double seal with a seal pot narrows the gap."],
+  ["Routine upkeep", "No seal to maintain. Bearings and shell are inspected at overhaul.", "Seal replacement, and upkeep of flush or barrier fluid systems."],
+  ["Protection it needs", "A power monitor or flow check to stop it running dry.", "Flush flow, and level and pressure checks on a seal pot."],
+ ]),
+ sections=[
+  ("How each one keeps the liquid in", [
+   "In a sealed pump the shaft passes through the casing, and a [[problems/types-of-mechanical-seals/|mechanical seal]] closes the gap. In a [[products/pumps/mag-drive-pumps/|mag-drive pump]] the shaft stops outside the casing. A ring of magnets on the motor side turns a ring of magnets on the impeller through a sealed containment shell, so nothing passes through the wall.",
+  ]),
+  ("When mag-drive is the better choice", [
+   ["The liquid is toxic, corrosive, flammable or regulated, and a leak means a clean-up, a report or a hazard", "The liquid is expensive, and losses matter", "The liquid crystallizes or hardens in air, which ruins seal faces", "Seals on the duty fail repeatedly and the cause is the liquid itself", "The plant wants to remove seal flush water or barrier fluid systems"],
+   "Lined mag-drive pumps from [[manufacturers/finish-thompson/|Finish Thompson]] and [[manufacturers/richter/|Richter]] are built to ANSI dimensions, so they can replace a sealed ANSI pump on the same baseplate and piping.",
+  ]),
+  ("When a sealed pump is the better choice", [
+   ["The liquid carries solids or abrasives", "The pump may run dry, run against a closed valve or lose suction", "The liquid is hot enough, or viscous enough, to cause trouble in the magnetic coupling", "The duty is large, where the efficiency difference costs real money", "The liquid is harmless, such as water, where a small leak has no consequence"],
+   "For hazardous liquids that also carry solids, a sealed pump with a double seal and a [[problems/seal-pot/|seal pot]] is the usual answer.",
+  ]),
+  ("The failure to plan for", [
+   "Most mag-drive failures are dry running or running at very low flow. The fix is cheap: a [[manufacturers/load-controls/|power monitor]] that stops the motor when the load drops. See [[problems/mag-drive-pump-failure/|why mag-drive pumps fail]]. Most seal failures trace back to flush, materials or the pump running away from its best efficiency point. See [[problems/mechanical-seal-keeps-failing/|why mechanical seals keep failing]].",
+  ]),
+  ("What to send for a recommendation", [
+   ["The liquid, its concentration, temperature and any solids", "Flow and pressure, and how the pump is controlled", "Whether the pump can run dry or be shut in", "What is installed now and how it has failed"],
+  ]),
+ ],
+ faq=[
+  ("Is a mag-drive pump better than a sealed pump?", "For clean liquids that must not leak, usually yes. For liquids with solids, or duties where the pump may run dry, a sealed pump is usually the safer choice."),
+  ("Do mag-drive pumps ever leak?", "Not along the shaft, because there is no shaft seal. A leak is possible only if the containment shell or a gasket fails."),
+  ("Are mag-drive pumps less efficient?", "Slightly. Some power is lost in the magnetic coupling and in the liquid circulated to cool the internal bearings."),
+  ("Can a mag-drive pump replace my ANSI pump?", "Yes, if it is built to ANSI dimensions. It fits the same baseplate and piping."),
+ ],
+ services=["pump-repair", "hydraulic-system-analysis"],
+ brands=["finish-thompson", "richter", "liquiflo", "load-controls"],
+),
+dict(
+ slug="ansi-vs-api-610-pumps",
+ h1="ANSI vs API 610 pumps: what the difference is and when it matters",
+ title="ANSI vs API 610 Pumps: The Difference Explained",
+ meta="ANSI (ASME B73.1) and API 610 pumps compared: construction, pressure and temperature limits, cost and lead time, and which duties call for each.",
+ query="ansi vs api pump / api 610 vs ansi",
+ nav="ANSI vs API pumps",
+ short="ANSI pumps, built to ASME B73.1, are the standard pump of chemical and general process plants: interchangeable in their dimensions, quick to obtain and economical. API 610 pumps are built for refineries and other heavy hydrocarbon service: thicker casings, mounting at the shaft centerline to cope with heat, heavier shafts and bearings, and a longer design life. Use an ANSI pump unless the liquid is flammable or hazardous at high temperature or pressure, or the site's own standards require API.",
+ table=("ANSI and API 610 pumps compared", ["", "ANSI (ASME B73.1)", "API 610"], [
+  ["Written for", "Chemical and general process service", "Petroleum, petrochemical and natural gas service"],
+  ["Dimensions", "Fixed by the standard, so one maker's pump replaces another's", "Not interchangeable between makers"],
+  ["Casing mounting", "Feet under the casing", "Supports at the shaft centerline, so the pump stays aligned as it heats up"],
+  ["Pressure and temperature", "Moderate. Typically flanges rated Class 150 or 300.", "High. Heavier casings and flanges, with allowance for corrosion."],
+  ["Shaft, bearings and seal chamber", "Sized for general duty", "Heavier, with seal chambers built for API 682 seals"],
+  ["Cost and lead time", "Lower and shorter. Parts are widely stocked.", "Several times the cost, with longer lead times"],
+ ]),
+ sections=[
+  ("What ANSI means", [
+   "ASME B73.1 fixes the outside dimensions of horizontal end suction pumps: the baseplate, the flange positions and the shaft height for each size. A plant can replace one maker's pump with another's without changing the piping. See [[products/pumps/ansi-process-pumps/|ANSI process pumps]]. The same standard is why [[products/pumps/goulds-3196-ansi-pump-parts/|replacement parts for installed ANSI pumps]] are widely available.",
+  ]),
+  ("What API 610 adds", [
+   "API 610 is a specification for reliability in hazardous service. It asks for a pump that will run for years between overhauls with flammable liquids at high temperature. The visible difference is the centerline-mounted casing: the pump grows evenly up and down as it heats, and the shaft stays in line with the driver. Less visible are the thicker casing walls, stiffer shaft, heavier bearings and stricter testing.",
+  ]),
+  ("How to decide", [
+   ["Flammable or toxic hydrocarbons at high temperature or pressure: API 610.", "A refinery or a site whose engineering standards name API 610: API 610.", "Acids, caustics, water, and most chemical transfer at moderate conditions: ANSI.", "Corrosive liquids that must not leak: an ANSI dimensional [[products/pumps/mag-drive-pumps/|mag-drive pump]].", "Unsure: send the liquid, temperature and pressures, and the site standard if there is one."],
+   "Older editions of API 610 gave guide limits above which a full API pump was expected, commonly quoted as about 300 F (150 C) and 275 psi discharge pressure for flammable or hazardous liquids. The project specification and the site's own standards decide, not those figures alone.",
+  ]),
+  ("The cost of choosing wrongly", [
+   "An ANSI pump in a duty that needs API risks casing distortion, seal leaks and a fire hazard. An API pump in a duty that needs only ANSI costs several times as much and takes far longer to arrive, with no benefit. Either way, a pump running away from its best efficiency point will be unreliable. See [[problems/pump-running-off-curve/|running off the curve]].",
+  ]),
+ ],
+ faq=[
+  ("What is the difference between ANSI and API pumps?", "ANSI pumps follow ASME B73.1 and are dimensionally interchangeable pumps for chemical and general service. API 610 pumps are heavier, centerline-mounted pumps built for hazardous hydrocarbon service at higher temperatures and pressures."),
+  ("Is an API pump better than an ANSI pump?", "It is built for harder duty, not better for every duty. In moderate service an ANSI pump does the job at a fraction of the cost."),
+  ("Can an ANSI pump be used in a refinery?", "On utilities and non-hazardous services, often yes. On flammable or hazardous process streams, the site standard usually requires API 610."),
+  ("Why are API pumps centerline mounted?", "So that thermal growth is equal above and below the shaft, which keeps the pump aligned with its driver when handling hot liquids."),
+ ],
+ services=["hydraulic-system-analysis", "pump-repair"],
+ brands=["hisco", "sulzer", "finish-thompson"],
+),
 ]

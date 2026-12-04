@@ -12,6 +12,9 @@ from pumptypes import PUMP_PAGES
 SAID_AS = {
  # problem guides: the symptom as an operator would describe it
  "types-of-mechanical-seals": "single double dual tandem cartridge component pusher bellows split packing gland flush plan api 682 seal selection",
+ "mechanical-seal-cross-reference": "cross reference interchange equivalent replacement john crane type 1 type 2 type 21 us seal type e type d shaft size identify seal",
+ "mag-drive-vs-mechanical-seal-pump": "sealless vs sealed magnetic drive versus mechanical seal comparison which pump",
+ "ansi-vs-api-610-pumps": "ansi vs api asme b73.1 api 610 centerline mounted refinery difference",
  "seal-pot": "seal pot reservoir barrier fluid buffer fluid plan 52 plan 53 53a thermosyphon seal support system level dropping",
  "mechanical-seal-keeps-failing": "seal leak leaking leaks leakage dripping seal failure failed seal faces o-ring flush short seal life",
  "pump-cavitation": "noise noisy loud gravel marbles rattling crackling npsh suction vibration pitting impeller damage",
@@ -24,7 +27,7 @@ SAID_AS = {
  "repair-or-replace-pump": "rebuild overhaul new pump old pump obsolete cost worth repairing",
  "pump-reliability-program": "reliability programme rcm preventive predictive maintenance plan fewer failures",
  # services
- "pump-repair": "rebuild overhaul fix broken failed repair shop rotating equipment rcfa root cause failure analysis",
+ "pump-repair": "rebuild overhaul fix broken failed repair shop rotating equipment rcfa root cause failure analysis warranty turnaround test inspection report pump down emergency",
  "mechanical-seal-repair": "seal rebuild seal exchange reconditioned",
  "field-service": "installation install technician on site onsite turnkey maintenance outage planned troubleshooting",
  "hydraulic-system-analysis": "system curve simulation model sizing design engineering piping",

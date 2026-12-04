@@ -1,5 +1,5 @@
 import re, json, os, shutil, html, csv, sys, hashlib
-from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS
+from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS, AUTHORIZED
 from guides import GUIDES
 from content2 import SERVICES, INDUSTRIES
 from photos import PHOTO, photo_url
@@ -300,6 +300,9 @@ write(path, "Pump Repair, Field Service and Reliability Services", "Pump and sea
       [ORG, crumbs_schema(crumbs)], "Hub", "pump services")
 
 # ---------- manufacturers
+def rep_line(b):
+    if b["slug"] in AUTHORIZED: return f"Southern Design is an authorized {b['name']} distributor in the territories below."
+    return f"Southern Design represents {b['name']} in the territories below, and it is on our line card there."
 for b in B.values():
     path = f"manufacturers/{b['slug']}/"; d = 2
     cat = CATS[b["cat"]]
@@ -310,7 +313,7 @@ for b in B.values():
     if b["slug"] in MODELS:
         mcap, mline, mrows = MODELS[b["slug"]]
         body += "\n" + table((mcap, ["Model or series", "What it is"], mrows), d) + f"\n<p>{mline}</p>"
-    body += f"\n<h2>Where we supply {b['name']}</h2>\n<p>{b['name']} is on Southern Design's line card in the territories below. Lines differ by state, so if yours is not listed, ask and we will point you to the right product.</p>" + terr_chips(b["terr"], d, cat[0] + "/")
+    body += f"\n<h2>Where we supply {b['name']}</h2>\n<p>{rep_line(b)} Lines differ by state, so if yours is not listed, ask and we will point you to the right product.</p><p>Buying for a city, county or utility? If your purchasing rules need a letter confirming who represents {b['name']} in your state, for a quote file or a sole-source request, ask and we will send it.</p>" + terr_chips(b["terr"], d, cat[0] + "/")
     sup = ["Selection and sizing for your liquid, flow and pressure, backed by [[services/hydraulic-system-analysis/|hydraulic system analysis]] where the system is the question"]
     if b["cat"] in ("pumps", "seals"): sup.append("[[services/pump-repair/|Repair]] with root cause failure analysis when something fails")
     if b["cat"] == "seals": sup.append("[[services/mechanical-seal-repair/|Seal repair and exchange programs]]")
@@ -356,7 +359,7 @@ for c, (cslug, cname, cnav) in CATS.items():
     if c == "motors": members = members + [B["load-controls"]]
     if c == "seals": members = members + [B["safematic"]]
     body += f"\n<h2>Manufacturers</h2>\n" + rows([(b["name"], f"manufacturers/{b['slug']}/", f"{b['line']} <em>{terr_tag(b['terr'])}</em>") for b in members], d)
-    rel = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "seal-pot"], "valves": ["water-hammer-pulsation"], "motors": ["pump-running-off-curve"], "reliability": ["pump-bearing-failure", "water-hammer-pulsation", "calculate-pump-mtbf"]}[c]
+    rel = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "mechanical-seal-cross-reference", "seal-pot"], "valves": ["water-hammer-pulsation"], "motors": ["pump-running-off-curve"], "reliability": ["pump-bearing-failure", "water-hammer-pulsation", "calculate-pump-mtbf"]}[c]
     body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in rel]], d)
     body += f"\n<h2>{cnav} by territory</h2>\n<p>Lines differ by state. See what is on the line card where you are.</p>" + terr_chips(["ar", "md", "va"], d, cslug + "/")
     write(path, title, (lede if len(lede) > 115 else lede + " Supplied across Arkansas and the Mid-Atlantic."),
@@ -371,6 +374,7 @@ for p in PUMP_PAGES:
     terr = sorted({t for m in makers for t in m["terr"]}, key=["ar", "md", "va"].index)
     hd = p.get("heads", ("How it works", "Where it fits", "Where it does not"))
     body = f"<h2>{hd[0]}</h2>\n<p>{links(p['how'], d)}</p>"
+    if p.get("table"): body += "\n" + table(p["table"], d) + (f"\n<p>{links(p['table_note'], d)}</p>" if p.get("table_note") else "")
     body += f"\n<h2>{hd[1]}</h2>\n" + blocks([p["good"]], d)
     body += f"\n<h2>{hd[2]}</h2>\n" + blocks([p["limits"]], d)
     body += f"\n<h2>Who makes the {lower1(p['nav'])} we supply</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
@@ -453,7 +457,7 @@ ST_CAT = {  # title, h1, plural noun for the FAQ, search it answers
  "motors": ("Motors and Drives Supplier in {t}", "Motors, drives and pump protection in {n}", "motor and drive", "Toshiba motor distributor {s}"),
  "reliability": ("Pump Reliability Accessories in {t}", "Reliability accessories for pumps in {n}", "reliability accessory", "bearing isolators, pulsation dampeners {s}"),
 }
-ST_REL = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "seal-pot"], "valves": ["water-hammer-pulsation"],
+ST_REL = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "mechanical-seal-cross-reference", "seal-pot"], "valves": ["water-hammer-pulsation"],
           "motors": ["pump-running-off-curve"], "reliability": ["pump-bearing-failure", "water-hammer-pulsation", "pump-reliability-program"]}
 ST_QUERY_STATE = {"ar": "Arkansas", "md": "Maryland", "va": "Virginia / North Carolina"}
 

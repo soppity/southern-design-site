@@ -29,7 +29,7 @@ dict(
  limits=["Tight clearances do not tolerate abrasive solids.", "Like any positive displacement pump, it must not run against a closed discharge without a relief valve.", "The liquid lubricates the gears and bearings, so dry running damages them. A [[manufacturers/load-controls/|power monitor]] trips the motor on low load."],
  faq=[("Gear pump or centrifugal pump?", "A gear pump holds a steady flow as pressure changes and handles viscous liquids well. A centrifugal pump is usually better for large flows of thin liquids at moderate pressure."),
       ("Why use a mag-drive gear pump?", "A magnetic coupling drives the gears through a sealed shell, so there is no shaft seal to leak. It suits hazardous, toxic and expensive liquids.")],
- guides=["mag-drive-pump-failure", "pump-running-off-curve"],
+ guides=["mag-drive-pump-failure", "mag-drive-vs-mechanical-seal-pump", "pump-running-off-curve"],
 ),
 dict(
  slug="aodd-diaphragm-pumps", pt="Air-operated and electric diaphragm pumps", nav="AODD and diaphragm pumps",
@@ -113,7 +113,7 @@ dict(
  limits=["A centrifugal pump only performs well near its best efficiency point. See [[problems/pump-running-off-curve/|running off the curve]].", "Most ANSI pumps use a mechanical seal. Where seal leaks cannot be accepted, an ANSI dimensional [[products/pumps/mag-drive-pumps/|mag-drive pump]] is the alternative.", "Viscous liquids and very low flows are usually better served by a positive displacement pump."],
  faq=[("What does ANSI dimensional mean?", "The pump's mounting and connection dimensions follow ASME B73.1, so it can replace another manufacturer's ANSI pump of the same size without changing the baseplate or piping."),
       ("Can you supply parts for our existing ANSI pumps?", "Hisco makes replacement parts to fit Goulds, Flowserve and Summit ANSI pumps. Send the pump model and size, or the part numbers.")],
- guides=["pump-running-off-curve", "mechanical-seal-keeps-failing", "pump-bearing-failure"],
+ guides=["ansi-vs-api-610-pumps", "pump-running-off-curve", "mechanical-seal-keeps-failing", "pump-bearing-failure"],
 ),
 dict(
  slug="industrial-mixers-agitators", pt="Mixers and agitators", nav="Industrial mixers and agitators",
@@ -183,6 +183,13 @@ dict(
  lede="Most process plants run ANSI pumps, and the Goulds 3196 is the most common of them. [[manufacturers/hisco/|Hisco]] makes replacement parts to fit installed Goulds, Flowserve and Summit ANSI pumps, and complete ANSI pumps that bolt onto the same baseplate and piping.",
  heads=("How replacement parts fit", "What we supply", "What to check first"),
  how="[[products/pumps/ansi-process-pumps/|ANSI pumps]] are built to the ASME B73.1 standard, which fixes the mounting and connection dimensions for each pump size. That makes a complete pump from one maker a drop-in replacement for another's. Internal parts are a different matter: an impeller or shaft fits only the model and frame size it was made for, so a replacement part is made to fit a named pump, such as a Goulds 3196 in the STX, MTX, LTX or XLT frame size.",
+ table=("Goulds 3196 frame sizes and typical pump sizes", ["Frame", "Typical pump sizes (discharge x suction - impeller)", "What changes with the frame"], [
+  ["STX", "1 x 1.5 - 6, 1.5 x 3 - 6, 2 x 3 - 6, 1 x 1.5 - 8, 1.5 x 3 - 8", "The smallest shaft, bearings and bearing frame"],
+  ["MTX", "3 x 4 - 7, 2 x 3 - 8, 3 x 4 - 8, 1 x 2 - 10, 1.5 x 3 - 10, 2 x 3 - 10, 3 x 4 - 10, 4 x 6 - 10, 1.5 x 3 - 13, 2 x 3 - 13, 3 x 4 - 13, 4 x 6 - 13", "The mid-size power end, and the most common in process plants"],
+  ["LTX", "The larger MTX sizes, from 1 x 2 - 10 to 4 x 6 - 13", "A heavier shaft and bearings on the same wet end, for harder duty"],
+  ["XLT", "6 x 8 - 13, 8 x 10 - 13, 6 x 8 - 15, 8 x 10 - 15, 4 x 6 - 17, 6 x 8 - 17, 8 x 10 - 17", "The largest power end, for high flows"],
+ ]),
+ table_note="Sizes are listed as a guide. Always quote the size and frame stamped on the pump's own nameplate, because a part made for one frame does not fit another.",
  good=["Wet-end parts: impellers, casings and seal chamber covers", "Power-end parts: shafts, sleeves, bearing frames and frame adapters", "Complete back pull-out assemblies, so the rotating unit is swapped and the casing stays in the piping", "Complete ANSI pumps where the installed pump is past repair", "[[products/mechanical-seals/|Mechanical seals]] and [[manufacturers/inpro-seal/|bearing isolators]] to go in with the rebuild"],
  limits=["Give the pump model, the size and the frame size. The size is on the nameplate, for example 1.5 x 3 - 8.", "Give the material of the wet end, such as ductile iron, 316 stainless steel or an alloy.", "Check the impeller diameter. Many impellers have been trimmed to suit the duty.", "If the same part keeps failing, a new part will fail too. See [[problems/repair-or-replace-pump/|repair or replace]] and [[problems/pump-running-off-curve/|running off the curve]].", "Goulds, Flowserve, Durco and Summit are trademarks of their owners. Hisco parts are aftermarket replacement parts and are not made or endorsed by those companies."],
  quote=["The pump make, model, size and frame size from the nameplate", "The part needed, with the original part number if you have it", "The material of the wet end and the impeller diameter", "The serial number, and whether the pump has been modified", "Whether the pump is down, so the request is handled first"],

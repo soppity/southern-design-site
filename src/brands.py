@@ -14,13 +14,13 @@ BRANDS = [
  ("fairbanks", "Fairbanks", "pumps", "pumps", "Heavy-duty vertical turbine and split case pumps.",
   ["Vertical turbine pumps", "Horizontal split case pumps", "Municipal water and wastewater duty"], [M], ["pump-cavitation", "pump-running-off-curve"]),
  ("finish-thompson", "Finish Thompson", "pumps", "mag-drive and AODD pumps", "ANSI-dimensional ETFE-lined mag-drive pumps, plus FTI Air air-operated double diaphragm pumps.",
-  ["ETFE-lined magnetic drive pumps, ANSI dimensional", "FTI Air air-operated double diaphragm (AODD) pumps", "Corrosive chemical transfer with no shaft seal to leak"], [A, M, V], ["mag-drive-pump-failure", "water-hammer-pulsation"]),
+  ["ETFE-lined magnetic drive pumps, ANSI dimensional", "FTI Air air-operated double diaphragm (AODD) pumps", "Corrosive chemical transfer with no shaft seal to leak"], [A, M, V], ["mag-drive-pump-failure", "mag-drive-vs-mechanical-seal-pump", "water-hammer-pulsation"]),
  ("graco", "Graco", "pumps", "diaphragm and peristaltic pumps", "Electric and air-operated diaphragm pumps and peristaltic pumps, including the Graco Quantm electric diaphragm range.",
   ["Air-operated double diaphragm pumps", "Graco Quantm electric diaphragm pumps", "Peristaltic (hose) pumps"], [A, M, V], ["water-hammer-pulsation"]),
  ("hisco", "Hisco", "pumps", "ANSI pumps and parts", "ANSI centrifugal pumps, including parts to fit Goulds, Flowserve and Summit pumps, plus self-priming trash pumps.",
-  ["ANSI centrifugal process pumps", "Replacement parts to fit Goulds, Flowserve and Summit ANSI pumps", "Self-priming trash pumps"], [A, M, V], ["repair-or-replace-pump", "pump-running-off-curve", "mechanical-seal-keeps-failing"]),
+  ["ANSI centrifugal process pumps", "Replacement parts to fit Goulds, Flowserve and Summit ANSI pumps", "Self-priming trash pumps"], [A, M, V], ["repair-or-replace-pump", "ansi-vs-api-610-pumps", "pump-running-off-curve", "mechanical-seal-keeps-failing"]),
  ("john-crane", "John Crane", "seals", "mechanical seals", "Mechanical seals and seal support systems.",
-  ["Cartridge and component mechanical seals", "Seal support systems", "Seal selection for the fluid, pressure and temperature"], [M], ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "seal-pot"]),
+  ["Cartridge and component mechanical seals", "Seal support systems", "Seal selection for the fluid, pressure and temperature"], [M], ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "mechanical-seal-cross-reference", "seal-pot"]),
  ("liquiflo", "Liquiflo", "pumps", "gear pumps", "Mag-drive and sealed gear pumps in corrosion-resistant materials.",
   ["Magnetic drive gear pumps", "Sealed gear pumps", "Metering and transfer of corrosive chemicals"], [A, M, V], ["mag-drive-pump-failure"]),
  ("lotus", "Lotus", "pumps", "industrial mixers", "Custom-engineered bottom, top and side-entry industrial mixers.",
@@ -30,9 +30,9 @@ BRANDS = [
  ("nomad", "Nomad", "pumps", "AODD pumps and parts", "Aftermarket air-operated diaphragm pumps and parts.",
   ["Air-operated double diaphragm pumps", "Aftermarket AODD replacement parts"], [A, M, V], ["water-hammer-pulsation", "repair-or-replace-pump"]),
  ("ppc", "PPC", "seals", "mechanical seals", "Metal bellows, split and pusher mechanical seals.",
-  ["Metal bellows seals", "Split seals", "Pusher seals"], [A, M, V], ["mechanical-seal-keeps-failing", "types-of-mechanical-seals"]),
+  ["Metal bellows seals", "Split seals", "Pusher seals"], [A, M, V], ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "mechanical-seal-cross-reference"]),
  ("richter", "Richter", "pumps", "PFA-lined pumps and valves", "PFA-lined mag-drive and sealed pumps with solids-handling capability, plus PFA-lined control, relief and sampling valves.",
-  ["PFA-lined magnetic drive pumps", "PFA-lined mechanically sealed pumps", "PFA-lined control, relief and sampling valves"], [A, M, V], ["mag-drive-pump-failure"]),
+  ["PFA-lined magnetic drive pumps", "PFA-lined mechanically sealed pumps", "PFA-lined control, relief and sampling valves"], [A, M, V], ["mag-drive-pump-failure", "mag-drive-vs-mechanical-seal-pump"]),
  ("sulzer", "Sulzer", "pumps", "pumps, agitators and mixers", "Pumps, agitators, mixers and separators.",
   ["Process pumps", "Agitators and mixers", "Separators"], [A], ["pump-running-off-curve", "mechanical-seal-keeps-failing"]),
  ("toshiba", "Toshiba", "motors", "motors and drives", "Electric motors, drives and control panels.",
@@ -40,7 +40,7 @@ BRANDS = [
  ("weg", "WEG", "motors", "motors and drives", "Electric motors, variable frequency drives and soft starters.",
   ["Electric motors", "Variable frequency drives", "Soft starters and controls"], [A, M, V], ["pump-running-off-curve", "pump-bearing-failure"]),
  ("us-seal", "U.S. Seal Mfg.", "seals", "component seals", "Component mechanical seals supporting a wide range of pump applications.",
-  ["Component mechanical seals", "Replacement seals for common pump models"], [A, M, V], ["mechanical-seal-keeps-failing", "types-of-mechanical-seals"]),
+  ["Component mechanical seals", "Replacement seals for common pump models"], [A, M, V], ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "mechanical-seal-cross-reference"]),
  ("amrri", "AMRRI", "reliability", "lubrication audits and training", "Lubrication audit and training services.",
   ["Plant lubrication audits", "ICML certification training"], [A, M, V], ["pump-bearing-failure"]),
  ("basetek", "BaseTek", "reliability", "pump baseplates", "Corrosion-resistant foundations and baseplates to fit ANSI and close-coupled pumps.",
@@ -162,3 +162,7 @@ MODELS = {
   ["EQP Global", "Low-voltage severe-duty induction motors"],
  ]),
 }
+
+# Brands where Southern Design has confirmed it is the manufacturer's authorized distributor or representative.
+# Add a slug here once confirmed and the manufacturer page says "authorized distributor" in place of "represents".
+AUTHORIZED = set()
