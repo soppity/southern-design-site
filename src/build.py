@@ -1,5 +1,5 @@
 import re, json, os, shutil, html, csv, sys, hashlib
-from brands import BRANDS, CATS, TERR, PUMP_TYPES
+from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS
 from guides import GUIDES
 from content2 import SERVICES, INDUSTRIES
 from photos import PHOTO, photo_url
@@ -307,6 +307,9 @@ for b in B.values():
     h1 = f"{b['name']} {b['noun']} in {terr_h1(b['terr'])}"
     lede = b["line"]
     body = f"<h2>What we supply</h2>\n<ul>" + "".join(f"<li>{i}</li>" for i in b["items"]) + "</ul>"
+    if b["slug"] in MODELS:
+        mcap, mline, mrows = MODELS[b["slug"]]
+        body += "\n" + table((mcap, ["Model or series", "What it is"], mrows), d) + f"\n<p>{mline}</p>"
     body += f"\n<h2>Where we supply {b['name']}</h2>\n<p>{b['name']} is on Southern Design's line card in the territories below. Lines differ by state, so if yours is not listed, ask and we will point you to the right product.</p>" + terr_chips(b["terr"], d, cat[0] + "/")
     sup = ["Selection and sizing for your liquid, flow and pressure, backed by [[services/hydraulic-system-analysis/|hydraulic system analysis]] where the system is the question"]
     if b["cat"] in ("pumps", "seals"): sup.append("[[services/pump-repair/|Repair]] with root cause failure analysis when something fails")
@@ -366,11 +369,12 @@ for p in PUMP_PAGES:
     crumbs = HOME_C + [("Products", "products/"), ("Pumps", "products/pumps/"), (p["nav"], path)]
     makers = [B[x] for x in PT_MAKERS[p["pt"]]]
     terr = sorted({t for m in makers for t in m["terr"]}, key=["ar", "md", "va"].index)
-    body = f"<h2>How it works</h2>\n<p>{links(p['how'], d)}</p>"
-    body += "\n<h2>Where it fits</h2>\n" + blocks([p["good"]], d)
-    body += "\n<h2>Where it does not</h2>\n" + blocks([p["limits"]], d)
+    hd = p.get("heads", ("How it works", "Where it fits", "Where it does not"))
+    body = f"<h2>{hd[0]}</h2>\n<p>{links(p['how'], d)}</p>"
+    body += f"\n<h2>{hd[1]}</h2>\n" + blocks([p["good"]], d)
+    body += f"\n<h2>{hd[2]}</h2>\n" + blocks([p["limits"]], d)
     body += f"\n<h2>Who makes the {lower1(p['nav'])} we supply</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
-    body += "\n<h2>What to send for a quote</h2>\n" + blocks([["The liquid, its temperature, and any solids or chemicals in it", "The flow and pressure (or head) you need", "What it is replacing, with the nameplate if there is one", "How it runs: continuous, batch or standby, and anything that has failed before"]], d)
+    body += "\n<h2>What to send for a quote</h2>\n" + blocks([p.get("quote", ["The liquid, its temperature, and any solids or chemicals in it", "The flow and pressure (or head) you need", "What it is replacing, with the nameplate if there is one", "How it runs: continuous, batch or standby, and anything that has failed before"])], d)
     body += "\n" + faq_html(p["faq"], d)
     body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in p["guides"]]], d)
     aside = cta(d, f"Need {lower1(p['nav'])}?", "Send the duty or the nameplate. We size it, quote it and tell you the lead time.", "Request a quote", "quote", p["nav"]) \

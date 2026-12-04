@@ -96,4 +96,69 @@ PUMP_TYPES = [
  ("Positive displacement pumps", ["liquiflo", "graco", "finish-thompson", "nomad", "aplex"]),
  ("Chemical transfer pumps", ["finish-thompson", "richter", "graco", "liquiflo", "nomad"]),
  ("Metering pumps", ["liquiflo", "graco"]),
+ ("ANSI pump replacement parts", ["hisco"]),
 ]
+
+# Models and series buyers search by (keyword research, December 2026). Shown as a table on the manufacturer page.
+# For Southern Design to confirm: which of these they quote, and where parts and rebuild kits are supplied.
+# slug: (what the section is called, one line above the table, [[model or series, what it is]])
+MODELS = {
+ "hisco": ("Hisco ANSI pumps and replacement parts", "Send the pump make, model, size and frame size from the nameplate. We quote the parts or a complete pump.", [
+  ["Parts to fit Goulds 3196", "Impellers, casings, shafts, sleeves and bearing frames. See [[products/pumps/goulds-3196-ansi-pump-parts/|replacement parts for Goulds 3196 and other ANSI pumps]]."],
+  ["Parts to fit Flowserve and Summit ANSI pumps", "Replacement wet-end and power-end parts, matched to the model and size"],
+  ["Complete ANSI pumps", "Built to ASME B73.1 dimensions, so they fit the baseplate and piping of the pump they replace"],
+  ["Self-priming trash pumps", "For solids-laden water"],
+ ]),
+ "weg": ("WEG motors, drives and soft starters by series", "Send the nameplate data or the catalog number and we will quote the motor, drive or starter and its lead time.", [
+  ["W22", "Three-phase induction motors in NEMA frames, the general-purpose and severe-duty range"],
+  ["CFW500", "Variable frequency drive for pumps, fans and general machine duty"],
+  ["CFW11", "Variable frequency drive for larger motors and more demanding control"],
+  ["CFW300", "Compact variable frequency drive for small motors"],
+  ["SSW07", "Soft starter that brings a motor up to speed gently, cutting starting current and pressure surge"],
+  ["Motor parts", "Replacement parts for installed WEG motors. Send the motor's nameplate."],
+ ]),
+ "cla-val": ("Cla-Val valve models and parts", "Send the model number and size from the valve's nameplate. We quote the valve, the pilot or the rebuild kit.", [
+  ["100-01 Hytrol", "The basic diaphragm main valve that most Cla-Val control valves are built on"],
+  ["90-01", "Pressure reducing valve: holds a steady downstream pressure"],
+  ["50-01", "Pressure relief and pressure sustaining valve"],
+  ["60-11", "Booster pump control valve: opens and closes slowly as the pump starts and stops"],
+  ["81-02", "Check valve with controlled opening and closing"],
+  ["210-01", "Altitude valve for controlling the level in a tank or reservoir"],
+  ["CRD and CRL pilots", "The pressure reducing (CRD) and pressure relief (CRL) pilots that set what the main valve does"],
+  ["Parts and rebuild kits", "Diaphragms, discs, seats and repair kits for installed valves"],
+ ]),
+ "graco": ("Graco Husky, Quantm and SoloTech models and parts", "Send the model or the configuration number from the pump's tag. We quote the pump, the parts or the rebuild kit.", [
+  ["Husky 205 and 307", "1/4 in and 3/8 in air-operated double diaphragm pumps for small transfers and dosing"],
+  ["Husky 515 and 716", "1/2 in and 3/4 in air-operated double diaphragm pumps"],
+  ["Husky 1050", "1 in air-operated double diaphragm pump, the most widely used size"],
+  ["Husky 1590, 2150 and 3300", "1-1/2 in, 2 in and 3 in pumps for higher flows"],
+  ["Quantm", "Electric double diaphragm pumps that replace an air-operated pump without the compressed air"],
+  ["SoloTech", "Peristaltic (hose) pumps for metering and transfer"],
+  ["Parts and rebuild kits", "Diaphragms, balls, seats and air valve kits for installed Husky pumps"],
+ ]),
+ "finish-thompson": ("Finish Thompson pump series and parts", "Send the model number from the pump's tag, or the liquid and duty. We quote the pump or the parts.", [
+  ["DB series", "Sealless magnetic drive centrifugal pumps in polypropylene or PVDF, for corrosive liquids"],
+  ["UC series", "ETFE-lined magnetic drive pumps built to ANSI dimensions, so they replace a sealed ANSI pump on the same baseplate"],
+  ["FTI Air", "Air-operated double diaphragm pumps"],
+  ["Pump parts", "Impellers, bushings, shafts, O-rings and drive magnets for installed pumps"],
+ ]),
+ "nibco": ("NIBCO valve series", "Send the figure number and size. We quote the valve and its lead time.", [
+  ["LD-2000", "Lug-style butterfly valve in ductile iron"],
+  ["WD-2000", "Wafer-style butterfly valve in ductile iron"],
+  ["Ball, gate, globe and check valves", "Send the figure number stamped on the valve or its tag"],
+ ]),
+ "john-crane": ("John Crane seal types", "Send the seal type and size, or the pump make and model. We identify the seal and quote it.", [
+  ["Type 1 and Type 2", "Elastomer bellows component seals, widely fitted to general-duty pumps"],
+  ["Type 21", "Compact elastomer bellows component seal for pumps with limited space"],
+  ["Type 8-1", "O-ring pusher component seal for process duty"],
+  ["5610 and 5620", "Cartridge seals, single (5610) and dual (5620), for ANSI and other process pumps"],
+  ["4610", "Cartridge elastomer bellows seal"],
+  ["Seal support systems", "Reservoirs and piping for dual seals. See [[problems/seal-pot/|what a seal pot does]]."],
+ ]),
+ "toshiba": ("Toshiba drives and motors by series", "Send the model number or the motor nameplate. We quote the drive or motor and its lead time.", [
+  ["AS3", "Variable frequency drive for pumps, fans and general industrial duty"],
+  ["S15", "Compact variable frequency drive for small motors"],
+  ["G9", "Heavy-duty variable frequency drive"],
+  ["EQP Global", "Low-voltage severe-duty induction motors"],
+ ]),
+}

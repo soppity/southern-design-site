@@ -36,16 +36,19 @@ SAID_AS = {
  "aurora": "pentair",
  "fairbanks": "pentair fairbanks nijhuis fairbanks morse",
  "myers": "pentair",
- "finish-thompson": "fti finishthompson",
- "graco": "aodd quantm",
+ "finish-thompson": "fti finishthompson db series db6 db8 db11 db15 db22 uc series pump parts",
+ "graco": "aodd quantm husky 205 307 515 716 1050 1590 2150 3300 solotech rebuild kit parts",
  "nomad": "aodd",
- "john-crane": "johncrane crane",
+ "john-crane": "johncrane crane type 1 type 2 type 21 8-1 5610 5620 4610 cartridge",
  "us-seal": "us seal usseal u s seal",
- "cla-val": "claval cla val",
+ "cla-val": "claval cla val 90-01 50-01 100-01 hytrol 60-11 81-02 210-01 crd crl pilot rebuild kit repair kit parts",
  "lube-it": "lubeit lube it",
  "load-controls": "loadcontrols",
  "basetek": "base tek",
- "toshiba": "vfd vsd variable speed drive",
+ "toshiba": "vfd vsd variable speed drive as3 s15 g9 eqp global",
+ "weg": "w22 cfw500 cfw11 cfw300 ssw07 vfd soft starter motor parts",
+ "nibco": "ld-2000 ld2000 wd-2000 butterfly",
+ "hisco": "goulds 3196 durco mark 3 flowserve summit 2196 ansi parts aftermarket replacement",
  "blacoh": "dampener dampeners damper pulsation surge",
  "pmv": "positioner",
  # industries
@@ -70,6 +73,7 @@ PUMP_TYPE_WORDS = {
  "Positive displacement pumps": "pd pump positive displacement rotary reciprocating gear diaphragm peristaltic plunger",
  "Chemical transfer pumps": "chemical transfer acid caustic solvent bleach unloading corrosive",
  "Metering pumps": "metering dosing dose chemical feed injection",
+ "ANSI pump replacement parts": "goulds 3196 stx mtx ltx xlt parts impeller casing power end durco mark 3 flowserve summit 2196 aftermarket replacement interchangeable",
 }
 # Territories: the names buyers type. Manufacturers match on state names only, so a city or an abbreviation finds the location pages first.
 STATE_NAMES = {"ar": "arkansas", "md": "maryland dc delaware", "va": "virginia north south carolina carolinas"}
