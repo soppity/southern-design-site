@@ -148,7 +148,7 @@ def build_index(B, GUIDES, SERVICES, INDUSTRIES, CATS, CAT_COPY, TERR, LOC, PUMP
             if ms: add(f"{CATS[c][2]} in {tname}", "Location", f"locations/{slug}/{CATS[c][0]}/", ", ".join(x["name"] for x in ms), here + " distributor supplier " + CATS[c][1])
 
     add(f"Equipment down? Call {phone}", "Call", "tel:+1" + re.sub(r"\D", "", phone), "Or send the details and mark the request \u201cEquipment is down\u201d.", "pump emergency urgent breakdown broken stopped failed asap rush", browse=False)
-    add("Request a quote", "Page", "contact/", f"Six fields, or call {phone} if equipment is down.", "quote price pricing cost rfq lead time order buy purchase contact phone number email address offices")
+    add("Request a quote", "Page", "contact/", f"One short form, or call {phone} if equipment is down.", "quote price pricing cost rfq lead time order buy purchase contact phone number email address offices")
     add("All manufacturers", "Page", "manufacturers/", "The full line card, A to Z, with the states where each is supplied.", "brands line card lines represented", browse=False)
     add("About Southern Design", "Page", "about/", "A product supplier and a reliability partner in one company.", "company history who we are sdm southern design and mechanical", browse=False)
     add("Customer portal login", "Page", "http://rms.mysoutherndesign.com/client", "Sign in to the Reliability Management System.", "log in sign in rms account client", browse=False)

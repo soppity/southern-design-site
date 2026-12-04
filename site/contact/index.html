@@ -59,7 +59,7 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
   <div>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <span>Contact</span></nav>
   <h1>Tell us what you need</h1>
-  <p class="lede">Six fields. It goes to the specialist for your state, not a general inbox. If equipment is down, call <a href="tel:+18779178677">(877) 91-PUMPS</a>.</p>
+  <p class="lede">One short form. It goes to the specialist for your state, not a general inbox. If equipment is down, call <a href="tel:+18779178677">(877) 91-PUMPS</a>.</p>
   </div>
 </div></div>
 <div class="wrap page-body"><div class="contact-grid"><form id="quote-form" name="enquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
@@ -100,6 +100,10 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
           <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
+          <label for="phone">Phone <span class="hint">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field field-wide">
           <label for="state">State</label>
           <select id="state" name="state">
             <option>Arkansas</option><option>Maryland</option><option>District of Columbia</option><option>Delaware</option><option>Virginia</option><option>North Carolina</option><option>South Carolina</option><option>Somewhere else</option>

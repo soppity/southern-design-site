@@ -304,7 +304,7 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
     <div class="wrap quote">
       <div class="quote-side">
         <h2 id="quote-h">Tell us what you need</h2>
-        <p class="lede">Six fields. It goes to the specialist for your state, not a general inbox.</p>
+        <p class="lede">One short form. It goes to the specialist for your state, not a general inbox.</p>
         <a class="phone" href="tel:+18779178677">(877) 91-PUMPS</a>
         <p class="phone-note">That is (877) 917-8677. Call if equipment is down.</p>
         <ul>
@@ -353,6 +353,10 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
           <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
+          <label for="phone">Phone <span class="hint">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field field-wide">
           <label for="state">State</label>
           <select id="state" name="state">
             <option>Arkansas</option><option>Maryland</option><option>District of Columbia</option><option>Delaware</option><option>Virginia</option><option>North Carolina</option><option>South Carolina</option><option>Somewhere else</option>
