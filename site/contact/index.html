@@ -73,19 +73,24 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
             <option value="troubleshoot">Help with a machine that keeps failing</option>
             <option value="rms">A reliability assessment</option>
             <option value="training">Lubrication training or an audit</option>
+            <option value="other">Something else</option>
           </select>
         </div>
         <fieldset>
-          <legend>How urgent is it?</legend>
+          <legend>How urgent is it? <span class="hint">(optional)</span></legend>
           <div class="urgency">
-            <label><input type="radio" name="urgency" value="down" required><span>Equipment is down</span></label>
-            <label><input type="radio" name="urgency" value="week" checked><span>This week</span></label>
+            <label><input type="radio" name="urgency" value="down"><span>Equipment is down</span></label>
+            <label><input type="radio" name="urgency" value="week"><span>This week</span></label>
             <label><input type="radio" name="urgency" value="plan"><span>Planning ahead</span></label>
           </div>
         </fieldset>
         <div class="field field-wide">
           <label for="equip">Make, model or part number <span class="hint">(or describe the equipment)</span></label>
           <input id="equip" name="equip" type="text" autocomplete="off" required>
+        </div>
+        <div class="field field-wide">
+          <label for="info">Additional info <span class="hint">(optional)</span></label>
+          <textarea id="info" name="info" rows="4"></textarea>
         </div>
         <div class="field">
           <label for="name">Your name</label>
