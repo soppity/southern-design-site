@@ -16,6 +16,7 @@ SITE = "https://www.southerndesign.com/"
 OUT = "../site"
 DATE = "2026-10-01"
 PHONE, TEL = "(877) 91-PUMPS", "+18779178677"
+OFFICE_PHONE = "(877) 91-PUMPS (8677)"  # how the number reads beside an office address
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/assets")
 
 concept = open("home-template.html").read()
@@ -408,17 +409,17 @@ write(path, "Industries We Serve: Chemical, Paper, Water, Power", "Southern Desi
 
 # ---------- locations
 LOC = {
- "ar": dict(h1="Pumps, seals, valves and pump repair in Arkansas", office="Corporate office", addr=["2710 North West Avenue", "El Dorado, AR 71730"], phone="(877) 917-8677", tel="+18779178677",
+ "ar": dict(h1="Pumps, seals, valves and pump repair in Arkansas", office="Corporate office", addr=["2710 North West Avenue", "El Dorado, AR 71730"], phone=OFFICE_PHONE, tel=TEL,
             lede="Southern Design's corporate office is in El Dorado. From here we supply pumps, mechanical seals and valves across Arkansas, repair what fails, and run reliability programs for plants that want fewer failures.",
             title="Pumps, Seals and Pump Repair in Arkansas | El Dorado", meta="Pump, mechanical seal and valve supply, pump repair and reliability services across Arkansas from Southern Design's corporate office in El Dorado.",
             query="pump repair El Dorado AR / pump distributor Arkansas", area=["Arkansas"],
             pa={"@type": "PostalAddress", "streetAddress": "2710 North West Avenue", "addressLocality": "El Dorado", "addressRegion": "AR", "postalCode": "71730", "addressCountry": "US"}),
- "md": dict(h1="Pumps, seals, valves and pump repair in Maryland, DC and Delaware", office="East Coast office", addr=["8229 Cloverleaf Drive, Suite 430", "Millersville, MD 21108"], phone=PHONE, tel=TEL,
+ "md": dict(h1="Pumps, seals, valves and pump repair in Maryland, DC and Delaware", office="East Coast office", addr=["8229 Cloverleaf Drive, Suite 430", "Millersville, MD 21108"], phone=OFFICE_PHONE, tel=TEL,
             lede="Southern Design's East Coast office is in Millersville, Maryland, between Baltimore and Annapolis. We supply and support pumps, mechanical seals and valves for plants and utilities across Maryland, Washington DC and Delaware.",
             title="Pumps, Seals and Pump Repair in Maryland, DC, Delaware", meta="Pump, John Crane mechanical seal and valve supply, pump repair and reliability services in Maryland, DC and Delaware from Southern Design in Millersville, MD.",
             query="pump distributor Maryland / pump repair Baltimore", area=["Maryland", "District of Columbia", "Delaware"],
             pa={"@type": "PostalAddress", "streetAddress": "8229 Cloverleaf Drive, Suite 430", "addressLocality": "Millersville", "addressRegion": "MD", "postalCode": "21108", "addressCountry": "US"}),
- "va": dict(h1="Pumps, seals, valves and pump repair in Virginia and the Carolinas", office="Regional specialists", addr=["Covering Virginia, North Carolina and South Carolina"], phone=PHONE, tel=TEL,
+ "va": dict(h1="Pumps, seals, valves and pump repair in Virginia and the Carolinas", office="Regional specialists", addr=["Covering Virginia, North Carolina and South Carolina"], phone=OFFICE_PHONE, tel=TEL,
             lede="Southern Design's regional specialists supply and support pumps, mechanical seals and valves for plants and utilities across Virginia, North Carolina and South Carolina.",
             title="Pumps, Seals and Pump Repair in Virginia, NC and SC", meta="Pump, mechanical seal and valve supply, pump repair and reliability services across Virginia, North Carolina and South Carolina from Southern Design.",
             query="pump distributor Virginia / North Carolina / South Carolina", area=["Virginia", "North Carolina", "South Carolina"], pa=None),
@@ -447,9 +448,9 @@ ST_TITLE = {"ar": "Arkansas", "md": "Maryland, DC, Delaware", "va": "Virginia, N
 ST_WHERE = {"ar": "across Arkansas, from its corporate office in El Dorado",
             "md": "across Maryland, Washington DC and Delaware, from its East Coast office in Millersville, between Baltimore and Annapolis",
             "va": "across Virginia, North Carolina and South Carolina, through its regional specialists"}
-ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (877) 917-8677.",
-                 "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call (877) 91-PUMPS.",
-                 "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call (877) 91-PUMPS."}
+ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (877) 91-PUMPS (8677).",
+                 "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call (877) 91-PUMPS (8677).",
+                 "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call (877) 91-PUMPS (8677)."}
 ST_CAT = {  # title, h1, plural noun for the FAQ, search it answers
  "pumps": ("Industrial Pump Distributor in {t}", "Industrial pump supplier and distributor in {n}", "pump", "pump distributor {s}"),
  "seals": ("Mechanical Seal Distributor in {t}", "Mechanical seal supplier and distributor in {n}", "mechanical seal", "mechanical seal distributor {s}"),
@@ -555,7 +556,7 @@ for t in TERR:
     aside = st_office(t, d).replace("Request a quote</a>", "Arrange a repair</a>").replace("?need=quote", "?need=repair") + st_more(t, d, "repair") \
         + side_list("Pump repair in other territories", [(TERR[x][1], f"locations/{TERR[x][0]}/pump-repair/") for x in TERR if x != t], d)
     title = f"Industrial Pump Repair in {ST_TITLE[t]}"
-    meta = f"Pump and mechanical seal repair for plants and utilities in {tname}, with root cause failure analysis and field service. Call {L['phone']}."
+    meta = f"Pump and mechanical seal repair for plants and utilities in {tname}, with root cause failure analysis and field service. Call {PHONE}."
     schema = [ORG, {"@type": "Service", "name": h1, "serviceType": "Industrial pump repair", "provider": ORG_REF, "areaServed": L["area"], "url": SITE + path}, faq_schema(faq), crumbs_schema(crumbs)]
     write(path, title, meta, inner(path, crumbs, h1, lede, body, aside), schema, "State service page", f"industrial pump repair {ST_QUERY_STATE[t]}")
 
@@ -578,9 +579,9 @@ write(path, "About Southern Design: Redefining Reliability", "Southern Design ha
 path = "contact/"; crumbs = HOME_C + [("Contact", path)]
 body = f'''<div class="contact-grid">{form_html}
 <div class="offices">
-<h2>Arkansas</h2><address>Corporate office<br>2710 North West Avenue<br>El Dorado, AR 71730<br><a href="tel:+18779178677">(877) 917-8677</a></address>
-<h2>Maryland, DC and Delaware</h2><address>East Coast office<br>8229 Cloverleaf Drive, Suite 430<br>Millersville, MD 21108<br><a href="tel:{TEL}">{PHONE}</a></address>
-<h2>Virginia and the Carolinas</h2><address>Regional specialists<br><a href="tel:{TEL}">{PHONE}</a></address>
+<h2>Arkansas</h2><address>Corporate office<br>2710 North West Avenue<br>El Dorado, AR 71730<br><a href="tel:{TEL}">{OFFICE_PHONE}</a></address>
+<h2>Maryland, DC and Delaware</h2><address>East Coast office<br>8229 Cloverleaf Drive, Suite 430<br>Millersville, MD 21108<br><a href="tel:{TEL}">{OFFICE_PHONE}</a></address>
+<h2>Virginia and the Carolinas</h2><address>Regional specialists<br><a href="tel:{TEL}">{OFFICE_PHONE}</a></address>
 <h2>Email</h2><address><a href="mailto:info@southerndesign.com">info@southerndesign.com</a></address>
 </div></div>'''
 write(path, "Request a Quote or Service | Southern Design", "Request a quote for a pump, seal or valve, arrange a repair, or ask a reliability specialist for help. Call (877) 91-PUMPS if equipment is down.",
