@@ -16,7 +16,7 @@ SITE = "https://www.southerndesign.com/"
 OUT = "../site"
 DATE = "2026-10-01"
 PHONE, TEL = "(877) 91-PUMPS", "+18779178677"
-OFFICE_PHONE = "(877) 91-PUMPS (8677)"  # how the number reads beside an office address
+OFFICE_PHONE = "(877) 91-PUMPS (78677)"  # how the number reads beside an office address
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/assets")
 
 concept = open("home-template.html").read()
@@ -123,7 +123,7 @@ def header(depth, here=""):
     return f'''<a class="skip" href="#main">Skip to content</a>
 {'' if LIVE else '<div class="ribbon">Concept redesign prepared by Lucid. This is not the live Southern Design website.</div>'}
 <div class="utility"><div class="wrap">
-  <span>Pump down? Call <a href="tel:{TEL}"><strong>{PHONE}</strong></a></span>
+  <span>Pump down? Call <a href="tel:{TEL}"><strong>{OFFICE_PHONE}</strong></a></span>
   <a class="portal" href="http://rms.mysoutherndesign.com/client">Customer portal sign in</a>
 </div></div>
 <header class="site-head"><div class="wrap">
@@ -448,9 +448,9 @@ ST_TITLE = {"ar": "Arkansas", "md": "Maryland, DC, Delaware", "va": "Virginia, N
 ST_WHERE = {"ar": "across Arkansas, from its corporate office in El Dorado",
             "md": "across Maryland, Washington DC and Delaware, from its East Coast office in Millersville, between Baltimore and Annapolis",
             "va": "across Virginia, North Carolina and South Carolina, through its regional specialists"}
-ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (877) 91-PUMPS (8677).",
-                 "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call (877) 91-PUMPS (8677).",
-                 "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call (877) 91-PUMPS (8677)."}
+ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (877) 91-PUMPS (78677).",
+                 "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call (877) 91-PUMPS (78677).",
+                 "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call (877) 91-PUMPS (78677)."}
 ST_CAT = {  # title, h1, plural noun for the FAQ, search it answers
  "pumps": ("Industrial Pump Distributor in {t}", "Industrial pump supplier and distributor in {n}", "pump", "pump distributor {s}"),
  "seals": ("Mechanical Seal Distributor in {t}", "Mechanical seal supplier and distributor in {n}", "mechanical seal", "mechanical seal distributor {s}"),
