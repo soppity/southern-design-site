@@ -11,6 +11,8 @@ from pumptypes import PUMP_PAGES
 # Words buyers type that the page itself may not use. Only add a word where the page really answers it.
 SAID_AS = {
  # problem guides: the symptom as an operator would describe it
+ "types-of-mechanical-seals": "single double dual tandem cartridge component pusher bellows split packing gland flush plan api 682 seal selection",
+ "seal-pot": "seal pot reservoir barrier fluid buffer fluid plan 52 plan 53 53a thermosyphon seal support system level dropping",
  "mechanical-seal-keeps-failing": "seal leak leaking leaks leakage dripping seal failure failed seal faces o-ring flush short seal life",
  "pump-cavitation": "noise noisy loud gravel marbles rattling crackling npsh suction vibration pitting impeller damage",
  "pump-running-off-curve": "bep best efficiency point oversized throttled low flow high flow vibration recirculation overload amps motor tripping",
@@ -65,6 +67,9 @@ PUMP_TYPE_WORDS = {
  "Submersible and self-priming pumps": "submersible sump dewatering self priming trash pump",
  "Peristaltic pumps": "hose pump tube",
  "Mixers and agitators": "mixer agitator tank mixing top entry side entry",
+ "Positive displacement pumps": "pd pump positive displacement rotary reciprocating gear diaphragm peristaltic plunger",
+ "Chemical transfer pumps": "chemical transfer acid caustic solvent bleach unloading corrosive",
+ "Metering pumps": "metering dosing dose chemical feed injection",
 }
 # Territories: the names buyers type. Manufacturers match on state names only, so a city or an abbreviation finds the location pages first.
 STATE_NAMES = {"ar": "arkansas", "md": "maryland dc delaware", "va": "virginia north south carolina carolinas"}

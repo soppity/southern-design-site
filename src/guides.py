@@ -30,10 +30,10 @@ dict(
    "Face pairs and elastomers have to suit the liquid, its temperature and any solids. A carbon face that works in clean water will not last in a slurry, and an elastomer that suits one chemical can swell or dissolve in another. Process changes, new cleaning chemicals and higher temperatures all catch out seals that were correctly chosen years ago.",
   ]),
   ("A flush plan that no longer fits", [
-   "The flush plan controls the environment at the faces. Recirculating process liquid from the discharge works for clean, cool fluids. Liquids that are hot, dirty or close to their boiling point usually need a clean external flush or a dual seal with a barrier fluid. If the service has changed since the pump was installed, review the plan.",
+   "The flush plan controls the environment at the faces. Recirculating process liquid from the discharge works for clean, cool fluids. Liquids that are hot, dirty or close to their boiling point usually need a clean external flush or a dual seal with a barrier fluid from a [[problems/seal-pot/|seal pot]]. If the service has changed since the pump was installed, review the plan.",
   ]),
   ("Installation and mechanical condition", [
-   "A seal cannot run true on a shaft that does not. Check shaft runout, end play and bearing condition before fitting a new seal; a commonly quoted limit for runout at the seal is about 0.002 in (0.05 mm). Component seals are set by hand and are easy to set wrong. Cartridge seals arrive preset and remove that risk.",
+   "A seal cannot run true on a shaft that does not. Check shaft runout, end play and bearing condition before fitting a new seal; a commonly quoted limit for runout at the seal is about 0.002 in (0.05 mm). Component seals are set by hand and are easy to set wrong. Cartridge seals arrive preset and remove that risk. See [[problems/types-of-mechanical-seals/|types of mechanical seal]] for the choice.",
   ]),
   ("How to stop the repeat", [
    ("ol", ["Keep the failed seal. Do not clean it.", "Photograph both faces and the O-rings.", "Record run hours since the last change, and the flow, pressures and temperature the pump was running at.", "Have the seal examined and the cause written down, not just the part replaced.", "Track failures per pump so the next one is compared with the last."]),
@@ -432,5 +432,102 @@ dict(
  ],
  services=["reliability-management", "pump-repair", "lubrication-training-audits"],
  brands=["load-controls", "sdm-mri", "trico", "isomag"],
+),
+dict(
+ slug="types-of-mechanical-seals",
+ h1="Types of mechanical seal, and how to choose one",
+ title="Types of Mechanical Seals for Pumps: How to Choose",
+ meta="The main types of mechanical seal for pumps: single and double, component and cartridge, pusher, bellows and split. What each is for and how to choose.",
+ query="types of mechanical seal / double mechanical seal",
+ nav="Types of mechanical seal",
+ short="A mechanical seal stops liquid escaping along a pump shaft by holding two very flat faces together, one turning with the shaft and one fixed in the pump. The choices that matter are how many seals there are (single or double), how the seal is installed (component or cartridge) and how the faces are loaded (pusher, bellows or split). The liquid, its temperature and pressure, and what happens if it leaks decide which combination fits.",
+ table=("Seal types at a glance", ["Type", "What it is", "Where it fits"], [
+  ["Single seal", "One pair of faces, lubricated by the pumped liquid", "Clean, cool, non-hazardous liquids. The most common arrangement."],
+  ["Double (dual) seal", "Two seals with a separate fluid between them", "Hazardous, toxic, hot or dirty liquids, and liquids that must not reach the air"],
+  ["Component seal", "Separate parts assembled and set on the shaft by hand", "Standard pumps where the fitter knows the seal. Lowest part cost."],
+  ["Cartridge seal", "Seal, sleeve and gland supplied as one preset unit", "Where installation errors have caused failures, and on most process pumps"],
+  ["Pusher seal", "Springs push a face along the shaft, sealed by an O-ring that slides", "General duty. The sliding O-ring can stick in liquids that crystallize or leave deposits."],
+  ["Metal bellows seal", "A welded bellows replaces the springs and the sliding O-ring", "Hot liquids and liquids that would clog a pusher seal"],
+  ["Split seal", "Made in two halves that fit around the shaft", "Large pumps and mixers where taking the equipment apart is slow and costly"],
+ ]),
+ sections=[
+  ("How a mechanical seal works", [
+   "One face turns with the shaft and the other is fixed to the pump casing. Springs or a bellows, helped by the pressure in the pump, hold them together. A film of liquid a few microns thick sits between the faces, lubricating and cooling them. A working seal passes a tiny amount of that liquid as vapor, which you normally cannot see. O-rings or gaskets seal the remaining paths between each face and the shaft or casing.",
+  ]),
+  ("Single or double mechanical seal", [
+   "A single seal relies on the pumped liquid to lubricate its faces, and anything that passes the faces reaches the atmosphere. That is acceptable for clean, cool liquids that are safe to release in very small amounts.",
+   "A double seal, also called a dual seal, has two seals in line with a separate fluid between them. If that fluid is held at a higher pressure than the pump, it is a barrier fluid and the process liquid cannot leak outward. If it is held at a lower pressure, it is a buffer fluid that catches what passes the inner seal. The fluid usually comes from a [[problems/seal-pot/|seal pot]] beside the pump.",
+   ["Choose a double seal when the liquid is toxic, flammable or regulated.", "Choose one when the liquid is a poor lubricant: hot, close to boiling, or carrying abrasive solids.", "Choose one when the pump may run dry for short periods, since the barrier fluid keeps the faces wet.", "Otherwise a single seal is simpler and costs less to buy and maintain."],
+  ]),
+  ("Component or cartridge seal", [
+   "A component seal arrives as loose parts. The fitter sets the spring compression on the shaft, and a small error shortens the seal's life. A cartridge seal arrives assembled on a sleeve with its gland, preset at the factory, and slides onto the shaft as one piece. It costs more to buy and removes the most common installation mistakes. A seal that leaks from the first day is usually an installation problem. See [[problems/mechanical-seal-keeps-failing/|why mechanical seals keep failing]].",
+  ]),
+  ("Pusher, bellows and split seals", [
+   "In a pusher seal, springs move one face along the shaft as the faces wear, and an O-ring slides with it. Deposits on the shaft can stop that O-ring moving, which holds the faces open. A metal bellows seal has no sliding O-ring, so it suits hot liquids and liquids that leave deposits. A split seal is built in two halves and fits around the shaft without dismantling the pump, which matters on large equipment.",
+  ]),
+  ("Gland packing or a mechanical seal", [
+   "Packing is rope-like material compressed around the shaft. It has to leak a little to stay cool, needs regular adjustment and wears the shaft or sleeve. A mechanical seal leaks almost nothing and needs no adjustment, but costs more and is less forgiving of dry running and solids. Packing still has a place on some slurry and water duties. Most process pumps are better served by a seal.",
+  ]),
+  ("Flush plans", [
+   "A seal lasts when the liquid around its faces is clean, cool and under pressure. Flush plans are the standard piping arrangements, numbered in the API 682 standard, that keep it that way.",
+   ["Plan 11: liquid from the pump discharge is fed back to the seal. The default for clean liquids.", "Plan 32: a clean liquid from an outside source is injected at the seal. Used when the pumped liquid is dirty or hot.", "Plan 52: a reservoir supplies unpressurized buffer fluid to a double seal.", "Plan 53: a pressurized reservoir supplies barrier fluid to a double seal."],
+   "If the service has changed since the pump was installed, the plan may no longer suit it. On water-flushed seals, [[manufacturers/safematic/|seal water control]] sets the flow and makes it visible.",
+  ]),
+  ("What to send when you need a seal", [
+   ["The pump make, model and size, or the seal's part number", "The liquid, its temperature and pressure, and any solids", "The shaft or sleeve diameter if the pump has been modified", "How the last seal failed, and how long it ran"],
+   "Southern Design supplies new seals and offers [[services/mechanical-seal-repair/|seal repair and exchange programs]] with the cause of each failure written down.",
+  ]),
+ ],
+ faq=[
+  ("What is a mechanical seal?", "A device that seals the point where a rotating shaft passes through a pump casing. Two very flat faces, one rotating and one stationary, run against each other with a thin film of liquid between them."),
+  ("What is the difference between a single and a double mechanical seal?", "A single seal has one pair of faces lubricated by the pumped liquid. A double seal has two seals with a barrier or buffer fluid between them, so the pumped liquid is kept away from the atmosphere."),
+  ("Is a cartridge seal better than a component seal?", "It is easier to install correctly, because it arrives preset as one unit. It will not fix dry running, a failed flush or a pump operating away from its best efficiency point."),
+  ("When should packing be replaced with a mechanical seal?", "When leakage, shaft sleeve wear or the time spent adjusting packing costs more than the seal. Liquids that must not leak need a seal."),
+ ],
+ services=["mechanical-seal-repair", "pump-repair"],
+ brands=["john-crane", "ppc", "us-seal", "safematic"],
+),
+dict(
+ slug="seal-pot",
+ h1="What is a seal pot, and when does a pump need one?",
+ title="Seal Pots: What They Do and When a Pump Needs One",
+ meta="A seal pot is the reservoir that feeds buffer or barrier fluid to a double mechanical seal. How Plan 52 and Plan 53 pots work, and what the level tells you.",
+ query="seal pot",
+ nav="Seal pots",
+ short="A seal pot is a small pressure vessel mounted beside a pump that holds the fluid for a double mechanical seal. It keeps the space between the two seals full, lets heat escape, and shows through its level and pressure whether either seal has started to leak. An unpressurized pot holds buffer fluid (API Plan 52). A pressurized pot holds barrier fluid (API Plan 53).",
+ table=("Buffer and barrier seal pots compared", ["", "Unpressurized pot (Plan 52)", "Pressurized pot (Plan 53)"], [
+  ["Fluid in the pot", "Buffer fluid, below the pressure in the pump", "Barrier fluid, above the pressure in the pump"],
+  ["If the inner seal leaks", "Process liquid enters the pot and is contained", "Barrier fluid enters the process"],
+  ["What reaches the atmosphere", "Buffer fluid only, in normal running", "Barrier fluid only"],
+  ["Typical use", "Liquids that must be contained but can be allowed into the buffer fluid", "Toxic or dirty liquids, and liquids that must not reach the outer seal at all"],
+  ["What to watch", "Rising level or pressure", "Falling level"],
+ ]),
+ sections=[
+  ("What a seal pot does", [
+   "A double seal needs clean fluid between its two sets of faces. The seal pot is where that fluid lives. Two lines connect the pot to the seal, and the fluid circulates between them, driven by a small pumping ring inside the seal or by natural convection as warm fluid rises. The pot gives the fluid volume, lets it cool, sometimes through a cooling coil, and carries the gauges that show what the seal is doing.",
+  ]),
+  ("Buffer fluid or barrier fluid", [
+   "In a Plan 52 arrangement the pot is not pressurized and is normally vented to a safe place. The inner seal does the main sealing work. Whatever passes it is caught in the buffer fluid instead of reaching the air.",
+   "In a Plan 53 arrangement the pot is pressurized, commonly with nitrogen, to a pressure above that in the seal chamber. Any leakage across the inner seal is clean barrier fluid going into the process, so the pumped liquid never reaches the seal faces from outside. That suits liquids that are hazardous, abrasive or likely to solidify. The barrier fluid has to be compatible with the process, because some of it will end up there.",
+  ]),
+  ("What the level is telling you", [
+   ["Plan 52, level or pressure rising: the inner seal is passing process liquid into the pot.", "Plan 52, level falling: the outer seal is leaking buffer fluid.", "Plan 53, level falling slowly: normal. Barrier fluid is consumed across both seals and the pot needs topping up.", "Plan 53, level falling quickly: one of the seals is failing. Find out which before refilling.", "Either plan, fluid running hot: circulation has stopped, the cooling has failed or the faces are in trouble."],
+   "A level switch or pressure switch on the pot can raise an alarm before the seal fails completely. Record how often each pot is topped up. A change in that rate is the earliest warning.",
+  ]),
+  ("Getting the installation right", [
+   ["Mount the pot close to the pump and above the seal, as the seal maker specifies, so the fluid can circulate.", "Run the lines with a steady upward slope and no high points that trap gas.", "Use gentle bends. Tight elbows and long runs slow the circulation.", "Fill and vent the system fully before starting the pump.", "Use the buffer or barrier fluid the seal maker recommends, and keep it clean."],
+  ]),
+  ("When a pump needs one", [
+   "A pump needs a seal pot when it has a double seal, and it has a double seal when a single seal cannot do the job safely or reliably. See [[problems/types-of-mechanical-seals/|types of mechanical seal]] for how to choose. If a single seal on a difficult liquid fails again and again, a double seal with a pot is one of the fixes worth pricing. See [[problems/mechanical-seal-keeps-failing/|why mechanical seals keep failing]] first, because the cause may be elsewhere.",
+  ]),
+ ],
+ faq=[
+  ("What is a seal pot?", "A reservoir that supplies buffer or barrier fluid to a double mechanical seal, with gauges or switches that show the condition of the seal."),
+  ("What is the difference between Plan 52 and Plan 53?", "Plan 52 uses an unpressurized pot of buffer fluid that catches leakage from the inner seal. Plan 53 uses a pressurized pot of barrier fluid that keeps the process liquid away from the seal faces."),
+  ("What fluid goes in a seal pot?", "A clean liquid that lubricates well and is compatible with both the process and the seal materials. The seal maker's recommendation should be followed, because the wrong fluid shortens seal life."),
+  ("Why is my seal pot losing level?", "On a pressurized pot a slow loss is normal. A fast loss, or any loss on an unpressurized pot, means a seal is leaking and should be investigated."),
+ ],
+ services=["mechanical-seal-repair", "field-service"],
+ brands=["john-crane", "ppc", "safematic"],
 ),
 ]
