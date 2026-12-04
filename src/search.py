@@ -76,6 +76,10 @@ PUMP_TYPE_WORDS = {
  "Positive displacement pumps": "pd pump positive displacement rotary reciprocating gear diaphragm peristaltic plunger",
  "Chemical transfer pumps": "chemical transfer acid caustic solvent bleach unloading corrosive",
  "Metering pumps": "metering dosing dose chemical feed injection",
+ "Slurry pumps": "slurry abrasive solids sludge lime mud tailings hose pump",
+ "Sanitary pumps": "sanitary hygienic food grade beverage dairy pharmaceutical cip clean in place 3-a fda",
+ "Drum pumps": "drum barrel tote ibc container unloading transfer 55 gallon",
+ "Pump skids": "skid package packaged system chemical feed skid injection skid dosing skid duplex engineered",
  "ANSI pump replacement parts": "goulds 3196 stx mtx ltx xlt parts impeller casing power end durco mark 3 flowserve summit 2196 aftermarket replacement interchangeable",
 }
 # Territories: the names buyers type. Manufacturers match on state names only, so a city or an abbreviation finds the location pages first.

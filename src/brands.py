@@ -97,6 +97,11 @@ PUMP_TYPES = [
  ("Chemical transfer pumps", ["finish-thompson", "richter", "graco", "liquiflo", "nomad"]),
  ("Metering pumps", ["liquiflo", "graco"]),
  ("ANSI pump replacement parts", ["hisco"]),
+ # Added on the working assumption that Southern Design supplies these (to be confirmed, December 2026).
+ ("Slurry pumps", ["graco", "nomad", "richter", "sulzer"]),
+ ("Sanitary pumps", ["graco"]),
+ ("Drum pumps", ["finish-thompson", "graco"]),
+ ("Pump skids", ["liquiflo", "graco", "finish-thompson", "blacoh", "toshiba"]),
 ]
 
 # Models and series buyers search by (keyword research, December 2026). Shown as a table on the manufacturer page.

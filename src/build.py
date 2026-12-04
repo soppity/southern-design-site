@@ -377,7 +377,7 @@ for p in PUMP_PAGES:
     if p.get("table"): body += "\n" + table(p["table"], d) + (f"\n<p>{links(p['table_note'], d)}</p>" if p.get("table_note") else "")
     body += f"\n<h2>{hd[1]}</h2>\n" + blocks([p["good"]], d)
     body += f"\n<h2>{hd[2]}</h2>\n" + blocks([p["limits"]], d)
-    body += f"\n<h2>Who makes the {lower1(p['nav'])} we supply</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
+    body += f"\n<h2>{p.get('makers_h') or 'Who makes the ' + lower1(p['nav']) + ' we supply'}</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
     body += "\n<h2>What to send for a quote</h2>\n" + blocks([p.get("quote", ["The liquid, its temperature, and any solids or chemicals in it", "The flow and pressure (or head) you need", "What it is replacing, with the nameplate if there is one", "How it runs: continuous, batch or standby, and anything that has failed before"])], d)
     body += "\n" + faq_html(p["faq"], d)
     body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in p["guides"]]], d)
