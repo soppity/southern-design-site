@@ -101,7 +101,7 @@ def crumbs_schema(crumbs):
 def faq_schema(faq):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_links(a)}} for q, a in faq]}
 
-NAV = [("Products", "products/"), ("Services", "services/"), ("Pump problems", "problems/"), ("Industries", "industries/"), ("Locations", "locations/")]
+NAV = [("Products", "products/"), ("Services", "services/"), ("Pump problems", "problems/"), ("Industries", "industries/"), ("Locations", "locations/"), ("About", "about/")]
 
 ICON_SEARCH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>'
 
@@ -566,12 +566,40 @@ write(path, "Locations: Arkansas, Maryland, Virginia, the Carolinas", "Southern 
 
 # ---------- about + contact
 path = "about/"; crumbs = HOME_C + [("About", path)]
-body = '''<h2>What we do</h2>
-<p>Southern Design supplies pumps, mechanical seals, valves and the accessories that keep them running, and provides the repair, field service and reliability engineering that find out why equipment fails. For over 20 years our people have provided sensible solutions to the industrial community.</p>
-<h2>Our philosophy</h2>
-<p>Southern Design is dedicated to being the premier industrial product provider. Our formula for success is providing superior products and services with superior people. Our commitment to solving the most difficult problems is what sets us apart.</p>
-<h2>Where we work</h2>
-<p>From a corporate office in El Dorado, Arkansas and an East Coast office in Millersville, Maryland, we serve Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas.</p>
+body = "\n".join(f"<h2>{h}</h2>\n" + blocks(bl, 1) for h, bl in [
+ ("What we do", [
+  "Southern Design supplies pumps, mechanical seals, valves, motors and the accessories that keep them running, and provides the repair, field service and reliability engineering that find out why equipment fails. For over 20 years our people have provided sensible solutions to the industrial community.",
+  "Our customers are process plants and water utilities. They come to us for a part or a repair, and many stay because we help them have fewer failures."]),
+ ("What makes us different", [
+  ["The same people who quote the part can repair it, install it and work out why the last one failed.",
+   "Every repair comes with the cause of failure in writing, so you know what to change and not only what was replaced.",
+   "Our [[services/reliability-management/|Reliability Management System]] keeps the repair history and running cost of each machine in one place, so a plant can see which pumps cost the most and act on them.",
+   "We size and select equipment for the duty, backed by [[services/hydraulic-system-analysis/|hydraulic system analysis]] when the system is the question.",
+   "We train the people who look after the equipment, through [[services/lubrication-training-audits/|lubrication audits and ICML training]]."]]),
+ ("What we supply", [
+  "We represent 33 manufacturers. Lines differ by state, and each manufacturer's page shows where we supply it.",
+  ["[[products/pumps/|Pumps]]: centrifugal, magnetic drive, diaphragm, gear, reciprocating and submersible",
+   "[[products/mechanical-seals/|Mechanical seals]] and seal support",
+   "[[products/valves/|Valves and valve automation]]",
+   "[[products/motors-drives/|Motors and drives]]",
+   "[[products/reliability-accessories/|Reliability accessories]]: bearing protection, lubrication, baseplates, monitoring and surge control",
+   "[[manufacturers/|The full line card]], A to Z"]]),
+ ("What we do after the sale", [
+  ["[[services/pump-repair/|Pump repair]] with root cause failure analysis",
+   "[[services/mechanical-seal-repair/|Mechanical seal repair and exchange programs]]",
+   "[[services/field-service/|Field service]] for installation, troubleshooting and planned outages",
+   "[[services/reliability-management/|Reliability management]] for plants that want failures tracked and reduced"]]),
+ ("Who we work for", [
+  "[[industries/chemical/|Chemical]], [[industries/pulp-paper/|pulp and paper]], [[industries/water-wastewater/|water and wastewater]], [[industries/power-generation/|power generation]], [[industries/pharmaceutical/|pharmaceutical]], [[industries/steel/|steel]], [[industries/bio-energy/|bio-energy]] and [[industries/food-beverage/|food and beverage]] plants."]),
+ ("Where we work", [
+  "From a corporate office in El Dorado, Arkansas and an East Coast office in Millersville, Maryland, we serve three territories.",
+  ["[[locations/arkansas/|Arkansas]], from 2710 North West Avenue, El Dorado, AR 71730",
+   "[[locations/maryland-dc-delaware/|Maryland, DC and Delaware]], from 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108",
+   "[[locations/virginia-carolinas/|Virginia and the Carolinas]], covered by regional specialists"],
+  f"Call {OFFICE_PHONE}, or [[contact/|send us the details]] and they go to the specialist for your state."]),
+ ("Our philosophy", [
+  "Southern Design is dedicated to being the premier industrial product provider. Our formula for success is providing superior products and services with superior people. Our commitment to solving the most difficult problems is what sets us apart."]),
+]) + '''
 ABOUT_SLOT'''.replace("ABOUT_SLOT", "" if LIVE else '<div class="slot"><span class="slot-kind">Needed from Southern Design</span><p>The year the company was founded, the people customers will deal with (names, roles, years in the industry, certifications such as ICML), and any manufacturer awards or industry memberships. Named, qualified people are what buyers and search engines both look for on this page.</p></div>')
 write(path, "About Southern Design: Redefining Reliability", "Southern Design has supplied pumps, seals and valves and solved rotating equipment problems for over 20 years, from offices in El Dorado, AR and Millersville, MD.",
       inner(path, crumbs, "Ending unpredicted machine failures", "A product supplier and a reliability partner in one company.", body, cta(1, "Talk to a specialist", "Tell us what you need. It goes to the specialist for your state.", "Request a quote")), [ORG, {"@type": "AboutPage", "url": SITE + path, "about": ORG_REF}, crumbs_schema(crumbs)], "About", "Southern Design and Mechanical")
