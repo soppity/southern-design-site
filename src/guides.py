@@ -30,10 +30,10 @@ dict(
    "Face pairs and elastomers have to suit the liquid, its temperature and any solids. A carbon face that works in clean water will not last in a slurry, and an elastomer that suits one chemical can swell or dissolve in another. Process changes, new cleaning chemicals and higher temperatures all catch out seals that were correctly chosen years ago.",
   ]),
   ("A flush plan that no longer fits", [
-   "The flush plan controls the environment at the faces. Recirculating process liquid from the discharge works for clean, cool fluids. Liquids that are hot, dirty or close to their boiling point usually need a clean external flush or a dual seal with a barrier fluid. If the service has changed since the pump was installed, review the plan.",
+   "The flush plan controls the environment at the faces. Recirculating process liquid from the discharge works for clean, cool fluids. Liquids that are hot, dirty or close to their boiling point usually need a clean external flush or a dual seal with a barrier fluid from a [[problems/seal-pot/|seal pot]]. If the service has changed since the pump was installed, review the plan.",
   ]),
   ("Installation and mechanical condition", [
-   "A seal cannot run true on a shaft that does not. Check shaft runout, end play and bearing condition before fitting a new seal; a commonly quoted limit for runout at the seal is about 0.002 in (0.05 mm). Component seals are set by hand and are easy to set wrong. Cartridge seals arrive preset and remove that risk.",
+   "A seal cannot run true on a shaft that does not. Check shaft runout, end play and bearing condition before fitting a new seal; a commonly quoted limit for runout at the seal is about 0.002 in (0.05 mm). Component seals are set by hand and are easy to set wrong. Cartridge seals arrive preset and remove that risk. See [[problems/types-of-mechanical-seals/|types of mechanical seal]] for the choice.",
   ]),
   ("How to stop the repeat", [
    ("ol", ["Keep the failed seal. Do not clean it.", "Photograph both faces and the O-rings.", "Record run hours since the last change, and the flow, pressures and temperature the pump was running at.", "Have the seal examined and the cause written down, not just the part replaced.", "Track failures per pump so the next one is compared with the last."]),

@@ -11,6 +11,8 @@ from pumptypes import PUMP_PAGES
 # Words buyers type that the page itself may not use. Only add a word where the page really answers it.
 SAID_AS = {
  # problem guides: the symptom as an operator would describe it
+ "types-of-mechanical-seals": "single double dual tandem cartridge component pusher bellows split packing gland flush plan api 682 seal selection",
+ "seal-pot": "seal pot reservoir barrier fluid buffer fluid plan 52 plan 53 53a thermosyphon seal support system level dropping",
  "mechanical-seal-keeps-failing": "seal leak leaking leaks leakage dripping seal failure failed seal faces o-ring flush short seal life",
  "pump-cavitation": "noise noisy loud gravel marbles rattling crackling npsh suction vibration pitting impeller damage",
  "pump-running-off-curve": "bep best efficiency point oversized throttled low flow high flow vibration recirculation overload amps motor tripping",

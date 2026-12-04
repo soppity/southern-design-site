@@ -353,7 +353,7 @@ for c, (cslug, cname, cnav) in CATS.items():
     if c == "motors": members = members + [B["load-controls"]]
     if c == "seals": members = members + [B["safematic"]]
     body += f"\n<h2>Manufacturers</h2>\n" + rows([(b["name"], f"manufacturers/{b['slug']}/", f"{b['line']} <em>{terr_tag(b['terr'])}</em>") for b in members], d)
-    rel = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing"], "valves": ["water-hammer-pulsation"], "motors": ["pump-running-off-curve"], "reliability": ["pump-bearing-failure", "water-hammer-pulsation", "calculate-pump-mtbf"]}[c]
+    rel = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "seal-pot"], "valves": ["water-hammer-pulsation"], "motors": ["pump-running-off-curve"], "reliability": ["pump-bearing-failure", "water-hammer-pulsation", "calculate-pump-mtbf"]}[c]
     body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in rel]], d)
     body += f"\n<h2>{cnav} by territory</h2>\n<p>Lines differ by state. See what is on the line card where you are.</p>" + terr_chips(["ar", "md", "va"], d, cslug + "/")
     write(path, title, (lede if len(lede) > 115 else lede + " Supplied across Arkansas and the Mid-Atlantic."),
@@ -449,7 +449,7 @@ ST_CAT = {  # title, h1, plural noun for the FAQ, search it answers
  "motors": ("Motors and Drives Supplier in {t}", "Motors, drives and pump protection in {n}", "motor and drive", "Toshiba motor distributor {s}"),
  "reliability": ("Pump Reliability Accessories in {t}", "Reliability accessories for pumps in {n}", "reliability accessory", "bearing isolators, pulsation dampeners {s}"),
 }
-ST_REL = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing"], "valves": ["water-hammer-pulsation"],
+ST_REL = {"pumps": ["pump-cavitation", "pump-running-off-curve", "repair-or-replace-pump", "mag-drive-pump-failure"], "seals": ["mechanical-seal-keeps-failing", "types-of-mechanical-seals", "seal-pot"], "valves": ["water-hammer-pulsation"],
           "motors": ["pump-running-off-curve"], "reliability": ["pump-bearing-failure", "water-hammer-pulsation", "pump-reliability-program"]}
 ST_QUERY_STATE = {"ar": "Arkansas", "md": "Maryland", "va": "Virginia / North Carolina"}
 
