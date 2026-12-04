@@ -12,6 +12,9 @@ from pumptypes import PUMP_PAGES
 SAID_AS = {
  # problem guides: the symptom as an operator would describe it
  "types-of-mechanical-seals": "single double dual tandem cartridge component pusher bellows split packing gland flush plan api 682 seal selection",
+ "mechanical-seal-cross-reference": "cross reference interchange equivalent replacement john crane type 1 type 2 type 21 us seal type e type d shaft size identify seal",
+ "mag-drive-vs-mechanical-seal-pump": "sealless vs sealed magnetic drive versus mechanical seal comparison which pump",
+ "ansi-vs-api-610-pumps": "ansi vs api asme b73.1 api 610 centerline mounted refinery difference",
  "seal-pot": "seal pot reservoir barrier fluid buffer fluid plan 52 plan 53 53a thermosyphon seal support system level dropping",
  "mechanical-seal-keeps-failing": "seal leak leaking leaks leakage dripping seal failure failed seal faces o-ring flush short seal life",
  "pump-cavitation": "noise noisy loud gravel marbles rattling crackling npsh suction vibration pitting impeller damage",
@@ -24,7 +27,7 @@ SAID_AS = {
  "repair-or-replace-pump": "rebuild overhaul new pump old pump obsolete cost worth repairing",
  "pump-reliability-program": "reliability programme rcm preventive predictive maintenance plan fewer failures",
  # services
- "pump-repair": "rebuild overhaul fix broken failed repair shop rotating equipment rcfa root cause failure analysis",
+ "pump-repair": "rebuild overhaul fix broken failed repair shop rotating equipment rcfa root cause failure analysis warranty turnaround test inspection report pump down emergency",
  "mechanical-seal-repair": "seal rebuild seal exchange reconditioned",
  "field-service": "installation install technician on site onsite turnkey maintenance outage planned troubleshooting",
  "hydraulic-system-analysis": "system curve simulation model sizing design engineering piping",
@@ -36,16 +39,19 @@ SAID_AS = {
  "aurora": "pentair",
  "fairbanks": "pentair fairbanks nijhuis fairbanks morse",
  "myers": "pentair",
- "finish-thompson": "fti finishthompson",
- "graco": "aodd quantm",
+ "finish-thompson": "fti finishthompson db series db6 db8 db11 db15 db22 uc series pump parts",
+ "graco": "aodd quantm husky 205 307 515 716 1050 1590 2150 3300 solotech rebuild kit parts",
  "nomad": "aodd",
- "john-crane": "johncrane crane",
+ "john-crane": "johncrane crane type 1 type 2 type 21 8-1 5610 5620 4610 cartridge",
  "us-seal": "us seal usseal u s seal",
- "cla-val": "claval cla val",
+ "cla-val": "claval cla val 90-01 50-01 100-01 hytrol 60-11 81-02 210-01 crd crl pilot rebuild kit repair kit parts",
  "lube-it": "lubeit lube it",
  "load-controls": "loadcontrols",
  "basetek": "base tek",
- "toshiba": "vfd vsd variable speed drive",
+ "toshiba": "vfd vsd variable speed drive as3 s15 g9 eqp global",
+ "weg": "w22 cfw500 cfw11 cfw300 ssw07 vfd soft starter motor parts",
+ "nibco": "ld-2000 ld2000 wd-2000 butterfly",
+ "hisco": "goulds 3196 durco mark 3 flowserve summit 2196 ansi parts aftermarket replacement",
  "blacoh": "dampener dampeners damper pulsation surge",
  "pmv": "positioner",
  # industries
@@ -70,6 +76,7 @@ PUMP_TYPE_WORDS = {
  "Positive displacement pumps": "pd pump positive displacement rotary reciprocating gear diaphragm peristaltic plunger",
  "Chemical transfer pumps": "chemical transfer acid caustic solvent bleach unloading corrosive",
  "Metering pumps": "metering dosing dose chemical feed injection",
+ "ANSI pump replacement parts": "goulds 3196 stx mtx ltx xlt parts impeller casing power end durco mark 3 flowserve summit 2196 aftermarket replacement interchangeable",
 }
 # Territories: the names buyers type. Manufacturers match on state names only, so a city or an abbreviation finds the location pages first.
 STATE_NAMES = {"ar": "arkansas", "md": "maryland dc delaware", "va": "virginia north south carolina carolinas"}

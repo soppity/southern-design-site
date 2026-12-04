@@ -6,7 +6,7 @@ A redesign concept for [southerndesign.com](https://www.southerndesign.com/), pr
 
 | Path | What it is |
 |---|---|
-| `site/` | The built site: 107 static HTML pages plus a thank-you page, ready to host. Open `site/index.html` to browse it locally. |
+| `site/` | The built site: 111 static HTML pages plus a thank-you page, ready to host. Open `site/index.html` to browse it locally. |
 | `site/seo-page-map.csv` | Every page with its target search, title and description. |
 | `site/sitemap.xml`, `site/robots.txt`, `site/_redirects`, `site/_headers` | Sitemap, crawler rules, redirects from the five old Wix addresses, and the preview's do-not-index header. |
 | `src/` | The generator that builds `site/`. |
@@ -65,7 +65,7 @@ They are generated from `src/brands.py`, so changing which territories a manufac
 
 Every page has a search box: a magnifier in the header, and a box in the home page header area. A visitor types a symptom ("seal leaking"), a manufacturer ("Ebara") or a product ("gear pump") and gets the matching pages as they type. It tolerates a typo, plurals, and words typed in any order.
 
-- **What it searches.** A small index built with the site (`site/assets/search.json`, about 100 entries): the 12 guides, 33 manufacturers, 12 pump-type pages, services, industries and every location page. It is written by `src/search.py` from the same content as the pages, so it never goes out of date.
+- **What it searches.** A small index built with the site (`site/assets/search.json`, about 100 entries): the 15 guides, 33 manufacturers, 13 pump-type pages, services, industries and every location page. It is written by `src/search.py` from the same content as the pages, so it never goes out of date.
 - **Words buyers use.** `SAID_AS` in `src/search.py` lists words people type that a page may not use: symptoms ("noisy", "banging"), abbreviations ("AODD", "VFD"), and other spellings of a brand ("claval", "FTI"). Add a word only where the page really answers it.
 - **Nothing found.** The box offers to send the search to Southern Design: the link opens the enquiry form with the search already in the make, model or part number field. Every result list ends with the same offer. Part numbers and models the site has no page for become enquiries this way.
 - **Breakdowns.** Searches such as "pump down" or "emergency" show the phone number first.
@@ -140,7 +140,7 @@ Publish the `site/` folder. `_redirects` and `_headers` are in Netlify / Cloudfl
 
 ## Still needed before it goes live
 
-- An engineer at Southern Design to review the 12 problem guides, and a named reviewer on each.
+- An engineer at Southern Design to review the 15 problem guides, and a named reviewer on each.
 - Confirmation of their status with each manufacturer. Pages say "supplier", not "authorized distributor".
 - A check of the Virginia and Carolinas line list against their own line sheet.
 - Real case studies and the people for the About page (placeholders are marked).
