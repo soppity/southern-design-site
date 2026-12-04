@@ -377,7 +377,7 @@ for p in PUMP_PAGES:
     if p.get("table"): body += "\n" + table(p["table"], d) + (f"\n<p>{links(p['table_note'], d)}</p>" if p.get("table_note") else "")
     body += f"\n<h2>{hd[1]}</h2>\n" + blocks([p["good"]], d)
     body += f"\n<h2>{hd[2]}</h2>\n" + blocks([p["limits"]], d)
-    body += f"\n<h2>Who makes the {lower1(p['nav'])} we supply</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
+    body += f"\n<h2>{p.get('makers_h') or 'Who makes the ' + lower1(p['nav']) + ' we supply'}</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
     body += "\n<h2>What to send for a quote</h2>\n" + blocks([p.get("quote", ["The liquid, its temperature, and any solids or chemicals in it", "The flow and pressure (or head) you need", "What it is replacing, with the nameplate if there is one", "How it runs: continuous, batch or standby, and anything that has failed before"])], d)
     body += "\n" + faq_html(p["faq"], d)
     body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in p["guides"]]], d)
@@ -399,7 +399,7 @@ for i in INDUSTRIES:
     crumbs = HOME_C + [("Industries", "industries/"), (i["name"], path)]
     body = f"<h2>What the duty demands</h2>\n<p>{i['duty']}</p>\n<h2>What we supply</h2>\n" + blocks([i["supply"]], d)
     body += "\n<h2>Problems we are called about</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in i["guides"]]], d)
-    body += '\n<div class="slot"><span class="slot-kind">Case study needed from Southern Design</span><p>A short ' + i["name"].lower() + ' example with the plant type, the problem and the measured result belongs here.</p></div>'
+    if not LIVE: body += '\n<div class="slot"><span class="slot-kind">Case study needed from Southern Design</span><p>A short ' + i["name"].lower() + ' example with the plant type, the problem and the measured result belongs here.</p></div>'
     aside = cta(d, "Talk to a specialist", "Tell us about the plant and the equipment. It goes to the specialist for your state.", "Request a quote") + side_list("Other industries", [(x["name"], f"industries/{x['slug']}/") for x in INDUSTRIES if x is not i], d)
     write(path, f"{i['h1']}", i["meta"], inner(path, crumbs, i["h1"], "", body, aside), [ORG, crumbs_schema(crumbs)], "Industry", f"pumps for {i['name'].lower()} plants")
 path = "industries/"; crumbs = HOME_C + [("Industries", path)]
@@ -545,7 +545,7 @@ for t in TERR:
         "[[problems/mechanical-seal-keeps-failing/|Why mechanical seals keep failing]]",
         "[[problems/pump-bearing-failure/|Why pump bearings fail early]]",
         "[[problems/pump-reliability-program/|How to set up a pump reliability program]]"]], d)
-    body += f'\n<div class="slot"><span class="slot-kind">Needed from Southern Design</span><p>Where repairs for {tname} customers are carried out, what the shop can handle (lifting capacity, balancing, test stand), typical turnaround, and photos of the shop and the people. The pages that rank first for pump repair searches in this territory are built from exactly this.</p></div>'
+    if not LIVE: body += f'\n<div class="slot"><span class="slot-kind">Needed from Southern Design</span><p>Where repairs for {tname} customers are carried out, what the shop can handle (lifting capacity, balancing, test stand), typical turnaround, and photos of the shop and the people. The pages that rank first for pump repair searches in this territory are built from exactly this.</p></div>'
     faq = [(f"What types of pump do you repair in {tname}?", "A wide variety of pumps and rotating equipment, including magnetic drive and mechanically sealed pumps. Send the make and model and we will confirm."),
            (f"Can someone come to our plant?", f"Yes. Field service technicians work on site in {tlong} by the day or as a turnkey job, and on-site performance troubleshooting is part of the repair service."),
            ("Where do I send a pump for repair?", f"Call {L['phone']} first. The specialist for {tname} will confirm where it should go."),
@@ -571,7 +571,7 @@ body = '''<h2>What we do</h2>
 <p>Southern Design is dedicated to being the premier industrial product provider. Our formula for success is providing superior products and services with superior people. Our commitment to solving the most difficult problems is what sets us apart.</p>
 <h2>Where we work</h2>
 <p>From a corporate office in El Dorado, Arkansas and an East Coast office in Millersville, Maryland, we serve Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas.</p>
-<div class="slot"><span class="slot-kind">Needed from Southern Design</span><p>The year the company was founded, the people customers will deal with (names, roles, years in the industry, certifications such as ICML), and any manufacturer awards or industry memberships. Named, qualified people are what buyers and search engines both look for on this page.</p></div>'''
+ABOUT_SLOT'''.replace("ABOUT_SLOT", "" if LIVE else '<div class="slot"><span class="slot-kind">Needed from Southern Design</span><p>The year the company was founded, the people customers will deal with (names, roles, years in the industry, certifications such as ICML), and any manufacturer awards or industry memberships. Named, qualified people are what buyers and search engines both look for on this page.</p></div>')
 write(path, "About Southern Design: Redefining Reliability", "Southern Design has supplied pumps, seals and valves and solved rotating equipment problems for over 20 years, from offices in El Dorado, AR and Millersville, MD.",
       inner(path, crumbs, "Ending unpredicted machine failures", "A product supplier and a reliability partner in one company.", body, cta(1, "Talk to a specialist", "Tell us what you need. It goes to the specialist for your state.", "Request a quote")), [ORG, {"@type": "AboutPage", "url": SITE + path, "about": ORG_REF}, crumbs_schema(crumbs)], "About", "Southern Design and Mechanical")
 
@@ -614,6 +614,10 @@ def rep(old, new, count=1):
     global m
     assert m.count(old) == count, (m.count(old), old[:60]); m = m.replace(old, new)
 rep("28 manufacturers on the line card", "33 manufacturers represented")
+# Placeholders that ask Southern Design for content show on preview builds only. The live site leaves them out until the content arrives.
+if LIVE:
+    _a = m.index('<section class="band" aria-labelledby="proof-h">'); _b = m.index("</section>", _a) + len("</section>")
+    m = m[:_a] + m[_b:]
 rep('<div class="hero-cta">', search_form("hero", 0) + '\n      <div class="hero-cta">')
 a = m.index('<div class="tabs" role="tablist"'); b = m.index("</p>", m.index('<p class="linecard-note">')) + 4
 def lc(ms): return "".join(f'<li><b><a href="manufacturers/{x["slug"]}/index.html">{x["name"]}</a></b><small>{x["line"]} <em>{terr_tag(x["terr"])}</em></small></li>' for x in ms)
