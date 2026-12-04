@@ -584,7 +584,7 @@ body = f'''<div class="contact-grid">{form_html}
 <h2>Email</h2><address><a href="mailto:info@southerndesign.com">info@southerndesign.com</a></address>
 </div></div>'''
 write(path, "Request a Quote or Service | Southern Design", "Request a quote for a pump, seal or valve, arrange a repair, or ask a reliability specialist for help. Call (877) 91-PUMPS if equipment is down.",
-      inner(path, crumbs, "Tell us what you need", f'Six fields. It goes to the specialist for your state, not a general inbox. If equipment is down, call <a href="tel:{TEL}">{PHONE}</a>.', body, ""), [ORG, {"@type": "ContactPage", "url": SITE + path}, crumbs_schema(crumbs)], "Contact", "Southern Design contact")
+      inner(path, crumbs, "Tell us what you need", f'One short form. It goes to the specialist for your state, not a general inbox. If equipment is down, call <a href="tel:{TEL}">{PHONE}</a>.', body, ""), [ORG, {"@type": "ContactPage", "url": SITE + path}, crumbs_schema(crumbs)], "Contact", "Southern Design contact")
 
 # Thank-you page: the live enquiry form redirects here after a successful submission.
 # site.js counts a lead (generate_lead) when this page loads, so it must only be reached that way.
