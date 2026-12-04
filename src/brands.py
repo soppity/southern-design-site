@@ -92,4 +92,8 @@ PUMP_TYPES = [
  ("Submersible and self-priming pumps", ["ebara", "myers", "american-marsh", "hisco"]),
  ("Peristaltic pumps", ["graco"]),
  ("Mixers and agitators", ["lotus", "sulzer"]),
+ # Category and application pages (long-tail research, December 2026). Makers are drawn from the types above.
+ ("Positive displacement pumps", ["liquiflo", "graco", "finish-thompson", "nomad", "aplex"]),
+ ("Chemical transfer pumps", ["finish-thompson", "richter", "graco", "liquiflo", "nomad"]),
+ ("Metering pumps", ["liquiflo", "graco"]),
 ]

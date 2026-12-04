@@ -65,6 +65,9 @@ PUMP_TYPE_WORDS = {
  "Submersible and self-priming pumps": "submersible sump dewatering self priming trash pump",
  "Peristaltic pumps": "hose pump tube",
  "Mixers and agitators": "mixer agitator tank mixing top entry side entry",
+ "Positive displacement pumps": "pd pump positive displacement rotary reciprocating gear diaphragm peristaltic plunger",
+ "Chemical transfer pumps": "chemical transfer acid caustic solvent bleach unloading corrosive",
+ "Metering pumps": "metering dosing dose chemical feed injection",
 }
 # Territories: the names buyers type. Manufacturers match on state names only, so a city or an abbreviation finds the location pages first.
 STATE_NAMES = {"ar": "arkansas", "md": "maryland dc delaware", "va": "virginia north south carolina carolinas"}
