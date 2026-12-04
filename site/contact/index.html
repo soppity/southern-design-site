@@ -67,7 +67,7 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
         <p class="vh" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field field-wide">
           <label for="need">What do you need?</label>
-          <select id="need" name="need">
+          <select id="need" name="need" required>
             <option value="quote">A quote for a pump, seal, valve or motor</option>
             <option value="repair">A repair or seal exchange</option>
             <option value="troubleshoot">Help with a machine that keeps failing</option>
@@ -78,14 +78,14 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
         <fieldset>
           <legend>How urgent is it?</legend>
           <div class="urgency">
-            <label><input type="radio" name="urgency" value="down"><span>Equipment is down</span></label>
+            <label><input type="radio" name="urgency" value="down" required><span>Equipment is down</span></label>
             <label><input type="radio" name="urgency" value="week" checked><span>This week</span></label>
             <label><input type="radio" name="urgency" value="plan"><span>Planning ahead</span></label>
           </div>
         </fieldset>
         <div class="field field-wide">
-          <label for="equip">Make, model or part number <span class="hint">(if you have it)</span></label>
-          <input id="equip" name="equip" type="text" autocomplete="off">
+          <label for="equip">Make, model or part number <span class="hint">(or describe the equipment)</span></label>
+          <input id="equip" name="equip" type="text" autocomplete="off" required>
         </div>
         <div class="field">
           <label for="name">Your name</label>
@@ -93,19 +93,19 @@ if(false)go();else if(document.readyState==='complete')setTimeout(go,3000);else 
         </div>
         <div class="field">
           <label for="company">Company or plant</label>
-          <input id="company" name="company" type="text" autocomplete="organization">
+          <input id="company" name="company" type="text" autocomplete="organization" required>
         </div>
         <div class="field">
           <label for="email">Work email</label>
           <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="phone">Phone <span class="hint">(optional)</span></label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
         </div>
         <div class="field field-wide">
           <label for="state">State</label>
-          <select id="state" name="state">
+          <select id="state" name="state" required>
             <option>Arkansas</option><option>Maryland</option><option>District of Columbia</option><option>Delaware</option><option>Virginia</option><option>North Carolina</option><option>South Carolina</option><option>Somewhere else</option>
           </select>
         </div>
