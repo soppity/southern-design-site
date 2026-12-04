@@ -408,7 +408,7 @@ write(path, "Industries We Serve: Chemical, Paper, Water, Power", "Southern Desi
 
 # ---------- locations
 LOC = {
- "ar": dict(h1="Pumps, seals, valves and pump repair in Arkansas", office="Corporate office", addr=["2710 North West Avenue", "El Dorado, AR 71730"], phone="(877) 91-PUMPS", tel="+18779178677",
+ "ar": dict(h1="Pumps, seals, valves and pump repair in Arkansas", office="Corporate office", addr=["2710 North West Avenue", "El Dorado, AR 71730"], phone="(877) 917-8677", tel="+18779178677",
             lede="Southern Design's corporate office is in El Dorado. From here we supply pumps, mechanical seals and valves across Arkansas, repair what fails, and run reliability programs for plants that want fewer failures.",
             title="Pumps, Seals and Pump Repair in Arkansas | El Dorado", meta="Pump, mechanical seal and valve supply, pump repair and reliability services across Arkansas from Southern Design's corporate office in El Dorado.",
             query="pump repair El Dorado AR / pump distributor Arkansas", area=["Arkansas"],
@@ -447,7 +447,7 @@ ST_TITLE = {"ar": "Arkansas", "md": "Maryland, DC, Delaware", "va": "Virginia, N
 ST_WHERE = {"ar": "across Arkansas, from its corporate office in El Dorado",
             "md": "across Maryland, Washington DC and Delaware, from its East Coast office in Millersville, between Baltimore and Annapolis",
             "va": "across Virginia, North Carolina and South Carolina, through its regional specialists"}
-ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (877) 91-PUMPS.",
+ST_OFFICE_FAQ = {"ar": "The corporate office is at 2710 North West Avenue, El Dorado, AR 71730. Call (877) 917-8677.",
                  "md": "The East Coast office is at 8229 Cloverleaf Drive, Suite 430, Millersville, MD 21108, between Baltimore and Annapolis. Call (877) 91-PUMPS.",
                  "va": "There is no walk-in office in the territory. Regional specialists cover Virginia, North Carolina and South Carolina. Call (877) 91-PUMPS."}
 ST_CAT = {  # title, h1, plural noun for the FAQ, search it answers
@@ -578,7 +578,7 @@ write(path, "About Southern Design: Redefining Reliability", "Southern Design ha
 path = "contact/"; crumbs = HOME_C + [("Contact", path)]
 body = f'''<div class="contact-grid">{form_html}
 <div class="offices">
-<h2>Arkansas</h2><address>Corporate office<br>2710 North West Avenue<br>El Dorado, AR 71730<br><a href="tel:+18779178677">(877) 91-PUMPS</a></address>
+<h2>Arkansas</h2><address>Corporate office<br>2710 North West Avenue<br>El Dorado, AR 71730<br><a href="tel:+18779178677">(877) 917-8677</a></address>
 <h2>Maryland, DC and Delaware</h2><address>East Coast office<br>8229 Cloverleaf Drive, Suite 430<br>Millersville, MD 21108<br><a href="tel:{TEL}">{PHONE}</a></address>
 <h2>Virginia and the Carolinas</h2><address>Regional specialists<br><a href="tel:{TEL}">{PHONE}</a></address>
 <h2>Email</h2><address><a href="mailto:info@southerndesign.com">info@southerndesign.com</a></address>
