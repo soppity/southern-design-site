@@ -3,6 +3,9 @@
 # Phone-sized header photos for inner pages, passed through the same way.
 /img/m/:photo           https://images.unsplash.com/:photo?fit=crop&w=640&h=420&q=50&fm=webp  200
 
+# Lines no longer carried (301).
+/manufacturers/myers/*  /products/pumps/                   301
+
 # Old Wix URLs to new pages (301). Format: Netlify / Cloudflare Pages.
 /about-sdm              /about/                            301
 /product-solutions      /products/                         301

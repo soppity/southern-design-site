@@ -25,8 +25,6 @@ BRANDS = [
   ["Magnetic drive gear pumps", "Sealed gear pumps", "Metering and transfer of corrosive chemicals"], [A, M, V], ["mag-drive-pump-failure"]),
  ("lotus", "Lotus", "pumps", "industrial mixers", "Custom-engineered bottom, top and side-entry industrial mixers.",
   ["Top-entry mixers", "Side-entry mixers", "Bottom-entry mixers"], [M], []),
- ("myers", "Myers", "pumps", "pumps", "General-duty submersible and self-priming pumps.",
-  ["Submersible pumps", "Self-priming pumps"], [M], ["pump-cavitation"]),
  ("nomad", "Nomad", "pumps", "AODD pumps and parts", "Aftermarket air-operated diaphragm pumps and parts.",
   ["Air-operated double diaphragm pumps", "Aftermarket AODD replacement parts"], [A, M, V], ["water-hammer-pulsation", "repair-or-replace-pump"]),
  ("ppc", "PPC", "seals", "mechanical seals", "Metal bellows, split and pusher mechanical seals.",
@@ -89,7 +87,7 @@ PUMP_TYPES = [
  ("Air-operated and electric diaphragm pumps", ["graco", "finish-thompson", "nomad"]),
  ("Gear pumps", ["liquiflo"]),
  ("High-pressure reciprocating pumps", ["aplex"]),
- ("Submersible and self-priming pumps", ["ebara", "myers", "american-marsh", "hisco"]),
+ ("Submersible and self-priming pumps", ["ebara", "american-marsh", "hisco"]),
  ("Peristaltic pumps", ["graco"]),
  ("Mixers and agitators", ["lotus", "sulzer"]),
  # Category and application pages (long-tail research, December 2026). Makers are drawn from the types above.
