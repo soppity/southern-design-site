@@ -308,13 +308,13 @@
 
   var form = document.getElementById('quote-form'), msg = document.getElementById('form-msg');
   if (form) {
-    if (first) {
-      ['source', 'medium', 'campaign', 'landing_page'].forEach(function (k) {
-        var h = document.createElement('input');
-        h.type = 'hidden'; h.name = 'first_' + k; h.value = first[k] || '';
-        form.appendChild(h);
-      });
+    // The hidden fields are in the page markup so Netlify records them; they are filled in here.
+    function fill(name, value) {
+      var h = form.elements[name];
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = name; form.appendChild(h); }
+      h.value = value || '';
     }
+    if (first) ['source', 'medium', 'campaign', 'landing_page'].forEach(function (k) { fill('first_' + k, first[k]); });
     var started = false;
     form.addEventListener('focusin', function () {
       if (!started) { started = true; track('form_start', { form_name: 'enquiry' }); }
@@ -322,9 +322,7 @@
     // The form is a Netlify form. Without JavaScript the browser posts it and lands on contact/thanks/.
     // With JavaScript it is posted in the background so the thank-you address can carry the need and state;
     // that page records the lead, once, when it loads.
-    var pageField = document.createElement('input');
-    pageField.type = 'hidden'; pageField.name = 'page'; pageField.value = location.pathname;
-    form.appendChild(pageField);
+    fill('page', location.pathname);
     form.addEventListener('submit', function (e) {
       if (!form.checkValidity()) return;  // let the browser show what is missing
       e.preventDefault();
