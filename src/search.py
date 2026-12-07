@@ -38,7 +38,6 @@ SAID_AS = {
  "aplex": "pentair plunger triplex",
  "aurora": "pentair",
  "fairbanks": "pentair fairbanks nijhuis fairbanks morse",
- "myers": "pentair",
  "finish-thompson": "fti finishthompson db series db6 db8 db11 db15 db22 uc series pump parts",
  "graco": "aodd quantm husky 205 307 515 716 1050 1590 2150 3300 solotech rebuild kit parts",
  "nomad": "aodd",

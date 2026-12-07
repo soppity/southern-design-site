@@ -202,7 +202,7 @@ def write(path, title, desc, body, schema, kind, query, depth=None, noindex=Fals
     if not noindex:  # utility pages stay out of the sitemap and the page map
         PAGES.append(dict(url="/" + path, kind=kind, query=query, title=t, description=desc))
 
-LOGO_ALT = {s: "Pentair logo, covering Aurora, Myers, Fairbanks Nijhuis and Aplex" for s in ("aplex", "aurora", "fairbanks", "myers")}
+LOGO_ALT = {s: "Pentair logo, covering Aurora, Fairbanks Nijhuis and Aplex" for s in ("aplex", "aurora", "fairbanks")}
 
 def logo_size(f):
     """width and height attributes for a logo file, so the page does not shift when it loads."""
@@ -337,7 +337,7 @@ for b in B.values():
 path = "manufacturers/"; crumbs = HOME_C + [("Products", "products/"), ("Manufacturers", path)]
 allb = sorted(B.values(), key=lambda x: x["name"].lower())
 write(path, "Manufacturers We Represent: Pumps, Seals, Valves", "Every manufacturer on Southern Design's line card, from American Marsh to U.S. Seal, with what each makes and the states where we supply it.",
-      inner(path, crumbs, "Every manufacturer we represent", "33 manufacturers across three territories. Find the name on your nameplate.", rows([(b["name"], f"manufacturers/{b['slug']}/", f"{b['line']} <em>{terr_tag(b['terr'])}</em>") for b in allb], 1), ""),
+      inner(path, crumbs, "Every manufacturer we represent", "32 manufacturers across three territories. Find the name on your nameplate.", rows([(b["name"], f"manufacturers/{b['slug']}/", f"{b['line']} <em>{terr_tag(b['terr'])}</em>") for b in allb], 1), ""),
       [ORG, crumbs_schema(crumbs)], "Hub", "pump manufacturers represented")
 
 # ---------- product categories
@@ -391,8 +391,8 @@ for p in PUMP_PAGES:
 
 path = "products/"; crumbs = HOME_C + [("Products", path)]
 body = rows([(CATS[c][1], f"products/{CATS[c][0]}/", CAT_COPY[c][1]) for c in CATS] + [("All manufacturers", "manufacturers/", "The full line card, A to Z, with the states where we supply each.")], 1)
-write(path, "Pumps, Mechanical Seals, Valves, Motors and Accessories", "Pumps, mechanical seals, valves, motors and reliability accessories from 33 manufacturers, supplied and supported across Arkansas and the Mid-Atlantic.",
-      inner(path, crumbs, "Products from 33 manufacturers, supported after the sale", "Pick a category, or go straight to the manufacturer on your nameplate.", body, ""), [ORG, crumbs_schema(crumbs)], "Hub", "pumps seals valves supplier")
+write(path, "Pumps, Mechanical Seals, Valves, Motors and Accessories", "Pumps, mechanical seals, valves, motors and reliability accessories from 32 manufacturers, supplied and supported across Arkansas and the Mid-Atlantic.",
+      inner(path, crumbs, "Products from 32 manufacturers, supported after the sale", "Pick a category, or go straight to the manufacturer on your nameplate.", body, ""), [ORG, crumbs_schema(crumbs)], "Hub", "pumps seals valves supplier")
 
 # ---------- industries
 for i in INDUSTRIES:
@@ -577,7 +577,7 @@ body = "\n".join(f"<h2>{h}</h2>\n" + blocks(bl, 1) for h, bl in [
    "We size and select equipment for the duty, backed by [[services/hydraulic-system-analysis/|hydraulic system analysis]] when the system is the question.",
    "We train the people who look after the equipment, through [[services/lubrication-training-audits/|lubrication audits and ICML training]]."]]),
  ("What we supply", [
-  "We represent 33 manufacturers. Lines differ by state, and each manufacturer's page shows where we supply it.",
+  "We represent 32 manufacturers. Lines differ by state, and each manufacturer's page shows where we supply it.",
   ["[[products/pumps/|Pumps]]: centrifugal, magnetic drive, diaphragm, gear, reciprocating and submersible",
    "[[products/mechanical-seals/|Mechanical seals]] and seal support",
    "[[products/valves/|Valves and valve automation]]",
@@ -642,7 +642,7 @@ m = home_main
 def rep(old, new, count=1):
     global m
     assert m.count(old) == count, (m.count(old), old[:60]); m = m.replace(old, new)
-rep("28 manufacturers on the line card", "33 manufacturers represented")
+rep("28 manufacturers on the line card", "32 manufacturers represented")
 # Placeholders that ask Southern Design for content show on preview builds only. The live site leaves them out until the content arrives.
 if LIVE:
     _a = m.index('<section class="band" aria-labelledby="proof-h">'); _b = m.index("</section>", _a) + len("</section>")
@@ -721,6 +721,9 @@ open(OUT + "/_redirects", "w").write(f"""# The phone-sized home page photo, pass
 /img/hero-m.webp        {HERO_MOBILE_SRC}  200
 # Phone-sized header photos for inner pages, passed through the same way.
 /img/m/:photo           https://images.unsplash.com/:photo?fit=crop&w=640&h=420&q=50&fm=webp  200
+
+# Lines no longer carried (301).
+/manufacturers/myers/*  /products/pumps/                   301
 
 # Old Wix URLs to new pages (301). Format: Netlify / Cloudflare Pages.
 /about-sdm              /about/                            301
