@@ -5,7 +5,7 @@ ruled = {l.split()[0] for l in open(os.path.join(root, "_redirects")) if l.strip
 ruled_prefix = tuple(r.split(":")[0] for r in ruled if ":" in r)  # rules with a placeholder cover everything under their prefix
 for dp, dn, fn in os.walk(root):
     for f in fn:
-        if not f.endswith(".html"): continue
+        if not f.endswith(".html") or f == "form-enquiry.html": continue  # the form definition is not a page
         p = os.path.join(dp, f); s = open(p).read()
         for h in re.findall(r'(?:href|src)="([^"#?]+)[^"]*"', s):
             if re.match(r"(https?:|mailto:|tel:)", h): continue

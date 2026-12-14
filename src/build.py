@@ -693,13 +693,21 @@ if os.path.isdir("logos") and os.listdir("logos"):
 # IndexNow key file: lets Bing/Yandex accept instant recrawl pings (OpenSEO)
 open(OUT + "/41ee29737968487e83a0d38e75028f43.txt", "w").write("41ee29737968487e83a0d38e75028f43")
 PAGES.sort(key=lambda p: (p["url"].count("/"), p["url"]))
+# Netlify finds forms by reading the built HTML. The enquiry form on the pages does not name itself (see site.js),
+# so this unlinked file declares the form and every field it may carry.
+FORM_LABELS = {k: re.sub(r"<[^>]+>", "", v).strip() for k, v in re.findall(r'<label for="([^"]+)">(.*?)</label>', form_html)}
+FORM_LABELS["urgency"] = "How urgent is it?"
+FORM_FIELDS = sorted(set(re.findall(r'name="([^"]+)"', form_html)) - {"ref_code_2"})
+open(OUT + "/form-enquiry.html", "w").write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Form definition</title></head><body>\n'
+  '<form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>\n'
+  + "".join(f'<label>{FORM_LABELS.get(f, f)} ' + ('<textarea name="info"></textarea>' if f == "info" else f'<input name="{f}">') + '</label>\n' for f in FORM_FIELDS) + "</form>\n</body></html>\n")
 open(OUT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p['url'][1:]}</loc><lastmod>{DATE}</lastmod></url>\n" for p in PAGES) + "</urlset>\n")
 CACHE = "/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/site.js\n  Cache-Control: public, max-age=31536000, immutable\n/assets/logo.svg\n  Cache-Control: public, max-age=31536000, immutable\n/assets/brands/*\n  Cache-Control: public, max-age=2592000\n"
 if not LIVE:
     open(OUT + "/robots.txt", "w").write("# Preview build: not for indexing. Rebuild with --live for launch.\nUser-agent: *\nDisallow: /\n")
     open(OUT + "/_headers", "w").write("# Preview build. Format: Netlify / Cloudflare Pages.\n/*\n  X-Robots-Tag: noindex, nofollow\n" + CACHE)
 else:
-  open(OUT + "/_headers", "w").write("# Format: Netlify / Cloudflare Pages.\n" + CACHE)
+  open(OUT + "/_headers", "w").write("# Format: Netlify / Cloudflare Pages.\n/form-enquiry.html\n  X-Robots-Tag: noindex\n" + CACHE)
   open(OUT + "/robots.txt", "w").write(f"""# Southern Design: open to search engines and AI search crawlers
 User-agent: *
 Allow: /
