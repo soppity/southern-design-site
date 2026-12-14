@@ -1,4 +1,6 @@
 # Format: Netlify / Cloudflare Pages.
+/form-enquiry.html
+  X-Robots-Tag: noindex
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/site.js

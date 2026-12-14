@@ -323,22 +323,45 @@
     // With JavaScript it is posted in the background so the thank-you address can carry the need and state;
     // that page records the lead, once, when it loads.
     fill('page', location.pathname);
+    // Spam checks. The page markup does not name the Netlify form, so a script that posts the form as it finds it
+    // is rejected; the name is added here, after these checks pass. Nothing here can stop a person typing a bad enquiry.
+    var loadedAt = Date.now(), trusted = 0;
+    ['keydown', 'pointerdown', 'touchstart', 'input', 'change'].forEach(function (ev) {
+      form.addEventListener(ev, function (e) { if (e.isTrusted) trusted++; }, true);
+    });
+    function blockedBecause() {
+      var el = form.elements, ua = navigator.userAgent || '';
+      if ((el['bot-field'] || {}).value || (el.ref_code_2 || {}).value) return 'trap';   // hidden fields a person never sees
+      if (navigator.webdriver) return 'webdriver';                                       // a browser driven by software
+      if (/lightpanda|headless|phantomjs|puppeteer|playwright|selenium/i.test(ua)) return 'agent';
+      if (Date.now() - loadedAt < 6000) return 'fast';                                   // nobody fills nine fields in six seconds
+      if (!trusted) return 'no_input';                                                   // no real key press, tap or click on the form
+      return '';
+    }
     form.addEventListener('submit', function (e) {
-      if (!form.checkValidity()) return;  // let the browser show what is missing
       e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var why = blockedBecause();
+      if (why) { if (msg) msg.hidden = false; track('form_blocked', { form_name: 'enquiry', reason: why }); return; }
+      fill('check', trusted + ' inputs, ' + Math.round((Date.now() - loadedAt) / 1000) + 's');
       var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending\u2026';
       if (msg) msg.hidden = true;
       var done = '/contact/thanks/?need=' + encodeURIComponent(need ? need.value : '') + '&state=' + encodeURIComponent((form.elements.state || {}).value || '');
-      var body = new URLSearchParams(new FormData(form)).toString();
+      var data = new FormData(form);
+      data['delete']('ref_code_2'); data.set('form-name', 'enq' + 'uiry');
+      var body = new URLSearchParams(data).toString();
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = done; })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); try { sessionStorage.setItem('sd_sent', '1'); } catch (x) {} location.href = done; })
         ['catch'](function () { btn.disabled = false; btn.textContent = label; if (msg) msg.hidden = false; track('form_error', { form_name: 'enquiry' }); });
     });
   }
 
   // A lead is counted once, when the thank-you page loads after a real submission.
-  if (/\/contact\/thanks\/(index\.html)?$/.test(location.pathname)) {
+  // Only after this browser really sent the form, so a bot or a reload of the page is not counted.
+  var sent = true;
+  try { sent = sessionStorage.getItem('sd_sent') === '1'; sessionStorage.removeItem('sd_sent'); } catch (x) {}
+  if (sent && /\/contact\/thanks\/(index\.html)?$/.test(location.pathname)) {
     var lead = { lead_type: 'enquiry_form', need: params.get('need') || '', state: params.get('state') || '' };
     if (first) { lead.first_source = first.source; lead.first_medium = first.medium; lead.first_landing_page = first.landing_page; }
     track('generate_lead', lead);
