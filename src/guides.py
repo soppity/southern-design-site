@@ -437,7 +437,7 @@ dict(
  slug="types-of-mechanical-seals",
  h1="Types of mechanical seal, and how to choose one",
  title="Types of Mechanical Seals for Pumps: How to Choose",
- meta="The main types of mechanical seal for pumps: single and double, component and cartridge, pusher, bellows and split. What each is for and how to choose.",
+ meta="The main types of mechanical seal for pumps: single and double, cartridge and component, pusher, bellows, split and balanced. What each is for and how to choose.",
  query="types of mechanical seal / double mechanical seal",
  nav="Types of mechanical seal",
  short="A mechanical seal stops liquid escaping along a pump shaft by holding two very flat faces together, one turning with the shaft and one fixed in the pump. The choices that matter are how many seals there are (single or double), how the seal is installed (component or cartridge) and how the faces are loaded (pusher, bellows or split). The liquid, its temperature and pressure, and what happens if it leaks decide which combination fits.",
@@ -449,6 +449,7 @@ dict(
   ["Pusher seal", "Springs push a face along the shaft, sealed by an O-ring that slides", "General duty. The sliding O-ring can stick in liquids that crystallize or leave deposits."],
   ["Metal bellows seal", "A welded bellows replaces the springs and the sliding O-ring", "Hot liquids and liquids that would clog a pusher seal"],
   ["Split seal", "Made in two halves that fit around the shaft", "Large pumps and mixers where taking the equipment apart is slow and costly"],
+  ["Balanced seal", "Face geometry that lets the pump pressure load the faces less", "High pressure duties, and liquids close to boiling"],
  ]),
  sections=[
   ("How a mechanical seal works", [
@@ -465,6 +466,20 @@ dict(
   ("Pusher, bellows and split seals", [
    "In a pusher seal, springs move one face along the shaft as the faces wear, and an O-ring slides with it. Deposits on the shaft can stop that O-ring moving, which holds the faces open. A metal bellows seal has no sliding O-ring, so it suits hot liquids and liquids that leave deposits. A split seal is built in two halves and fits around the shaft without dismantling the pump, which matters on large equipment.",
   ]),
+  ("Balanced and unbalanced seals for high pressure", [
+   "The pressure in the pump pushes the seal faces together. In an unbalanced seal the full pressure acts on the faces, which is fine at low pressure and simple to make. As pressure rises, the faces run hotter, the liquid film between them thins and wear speeds up.",
+   "A balanced seal has a step in the shaft sleeve or the face, so only part of the pressure loads the faces. It runs cooler and lasts longer at high pressure, and with light liquids that flash to vapor easily. A commonly quoted changeover is around 200 psi (14 bar) in the seal chamber, but speed, shaft size and the liquid all move it. Most cartridge seals for process pumps are balanced.",
+  ]),
+  ("Double seal layouts: tandem, back-to-back and face-to-face", [
+   "The two seals in a double seal can be arranged in three ways.",
+   ["Tandem: both seals face the same way, one behind the other. The usual layout with an unpressurized buffer fluid.", "Back-to-back: the two seals face away from each other. A long-established layout with a pressurized barrier fluid.", "Face-to-face: the two rotating faces run against a shared stationary ring. Short, so it fits where space along the shaft is tight."],
+   "The API 682 standard names these by function. Arrangement 1 is a single seal, Arrangement 2 is a double seal with an unpressurized buffer fluid, and Arrangement 3 is a double seal with a pressurized barrier fluid.",
+  ]),
+  ("Seal face and O-ring materials", [
+   "Two seals of the same type can behave very differently because of what they are made of. The faces and the O-rings are chosen for the liquid.",
+   ["Carbon against silicon carbide: the general choice for clean liquids. Carbon is forgiving if the film between the faces is briefly lost.", "Silicon carbide against silicon carbide, or tungsten carbide: hard faces for liquids carrying abrasive solids. They do not tolerate dry running.", "FKM (Viton) O-rings: oils, fuels and many chemicals. Not for hot water, steam or ketones.", "EPDM O-rings: hot water, steam and caustics. Not for oils or hydrocarbons.", "FFKM and PTFE: aggressive chemicals and high temperatures, at a higher price."],
+   "If a seal fails with swollen, hardened or cracked O-rings, check the material against the liquid before fitting the same seal again.",
+  ]),
   ("Gland packing or a mechanical seal", [
    "Packing is rope-like material compressed around the shaft. It has to leak a little to stay cool, needs regular adjustment and wears the shaft or sleeve. A mechanical seal leaks almost nothing and needs no adjustment, but costs more and is less forgiving of dry running and solids. Packing still has a place on some slurry and water duties. Most process pumps are better served by a seal.",
   ]),
@@ -479,6 +494,9 @@ dict(
   ]),
  ],
  faq=[
+  ("What are the main types of mechanical seal?", "Seals are described in three ways: by number (single or double), by installation (component or cartridge) and by how the faces are loaded (pusher, metal bellows or split). They are also balanced or unbalanced. A cartridge single pusher seal is the most common on process pumps."),
+  ("What are the two types of seal found on pumps?", "Gland packing and mechanical seals. Packing is compressed rope that must leak slightly to stay cool. A mechanical seal runs two flat faces together and leaks almost nothing."),
+  ("Which mechanical seal is used for high pressure?", "A balanced seal. Its geometry lets only part of the pump pressure load the faces, so they run cooler. Very high pressures or hazardous liquids usually call for a balanced double seal with a pressurized barrier fluid."),
   ("What is a mechanical seal?", "A device that seals the point where a rotating shaft passes through a pump casing. Two very flat faces, one rotating and one stationary, run against each other with a thin film of liquid between them."),
   ("What is the difference between a single and a double mechanical seal?", "A single seal has one pair of faces lubricated by the pumped liquid. A double seal has two seals with a barrier or buffer fluid between them, so the pumped liquid is kept away from the atmosphere."),
   ("Is a cartridge seal better than a component seal?", "It is easier to install correctly, because it arrives preset as one unit. It will not fix dry running, a failed flush or a pump operating away from its best efficiency point."),

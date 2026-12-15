@@ -11,7 +11,7 @@ from pumptypes import PUMP_PAGES
 # Words buyers type that the page itself may not use. Only add a word where the page really answers it.
 SAID_AS = {
  # problem guides: the symptom as an operator would describe it
- "types-of-mechanical-seals": "single double dual tandem cartridge component pusher bellows split packing gland flush plan api 682 seal selection",
+ "types-of-mechanical-seals": "single double dual tandem cartridge component pusher bellows split packing gland flush plan api 682 seal selection balanced unbalanced tandem back-to-back face materials silicon carbide viton epdm",
  "mechanical-seal-cross-reference": "cross reference interchange equivalent replacement john crane type 1 type 2 type 21 us seal type e type d shaft size identify seal",
  "mag-drive-vs-mechanical-seal-pump": "sealless vs sealed magnetic drive versus mechanical seal comparison which pump",
  "ansi-vs-api-610-pumps": "ansi vs api asme b73.1 api 610 centerline mounted refinery difference",
@@ -28,7 +28,7 @@ SAID_AS = {
  "pump-reliability-program": "reliability programme rcm preventive predictive maintenance plan fewer failures",
  # services
  "pump-repair": "rebuild overhaul fix broken failed repair shop rotating equipment rcfa root cause failure analysis warranty turnaround test inspection report pump down emergency",
- "mechanical-seal-repair": "seal rebuild seal exchange reconditioned",
+ "mechanical-seal-repair": "seal rebuild seal exchange reconditioned lapping refurbish cartridge seal repair industrial",
  "field-service": "installation install technician on site onsite turnkey maintenance outage planned troubleshooting",
  "hydraulic-system-analysis": "system curve simulation model sizing design engineering piping",
  "reliability-management": "rms reliability management system mtbf failure tracking root cause contract",
