@@ -58,6 +58,14 @@ dict(slug="mechanical-seal-repair", nav="Mechanical seal repair",
    "Root cause failure analysis and reporting on failed seals",
    "New seals: [[manufacturers/john-crane/|John Crane]], [[manufacturers/ppc/|PPC]] and [[manufacturers/us-seal/|U.S. Seal Mfg.]], depending on territory",
    "[[manufacturers/safematic/|Seal water control and monitoring]]"]]),
+  ("What a seal repair normally involves", [
+   "A mechanical seal is rebuilt by replacing the parts that wear and checking the parts that do not.",
+   ["The seal is stripped and each part is inspected and photographed before cleaning", "Seal faces are lapped flat again, or replaced if they are chipped, cracked or worn past their limit", "O-rings, gaskets and springs are replaced", "Sleeves, glands and metal bellows are checked for wear, corrosion and cracks", "The seal is reassembled, set to its working length and pressure tested"],
+   "The scope for a particular seal depends on its type and condition. We confirm it, with a price, before work starts."]),
+  ("Repair or replace", [
+   "Repair usually makes sense for cartridge seals, large seals, metal bellows seals and double seals, where the metal parts hold most of the value and can be used again. A rebuilt seal of this kind typically costs well under the price of a new one.",
+   "Small component seals are often cheaper to replace than to rebuild. If a seal has failed the same way more than once, a different [[problems/types-of-mechanical-seals/|type of seal]], face material or flush plan may be the better spend than either.",
+   "If the part number is unreadable or the original maker is unknown, the seal can usually be [[problems/mechanical-seal-cross-reference/|cross-referenced]] from its dimensions."]),
   ("Why analysis comes with the repair", [
    "A seal is usually the first part to show that something else is wrong: dry running, a flush that is not working, or a pump operating away from its best efficiency point. Repairing the seal without finding that cause guarantees another repair. The guide to [[problems/mechanical-seal-keeps-failing/|why mechanical seals keep failing]] explains what the failed faces show."]),
   ("Before you send a seal", [[
@@ -66,6 +74,9 @@ dict(slug="mechanical-seal-repair", nav="Mechanical seal repair",
    "Tell us if the pump has a history of seal or bearing failures."]]),
  ],
  faq=[
+  ("Can a mechanical seal be repaired?", "Most can. The faces are lapped or replaced, and the O-rings and springs are renewed. Cartridge, metal bellows and double seals are the usual candidates. Small component seals are often cheaper to replace."),
+  ("Is it worth repairing a mechanical seal?", "It is when the metal parts are sound and the seal is expensive new, which covers most cartridge and double seals. It is not worth repairing a seal that keeps failing for the same reason until that reason is fixed."),
+  ("Which makes of seal do you repair?", "Send the make and part number, or the seal itself. We will tell you whether it can be repaired and what it will cost before any work is done."),
   ("How does a seal exchange program work?", "A rebuilt seal is supplied in exchange for the failed one, which is then repaired and held ready for the next exchange. The pump is not kept waiting for a rebuild."),
   ("Which seal brands do you supply?", "John Crane in Maryland, DC and Delaware; PPC in all territories; and U.S. Seal Mfg. component seals in all territories."),
  ],

@@ -1,5 +1,5 @@
 import re, json, os, shutil, html, csv, sys, hashlib
-from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS, AUTHORIZED
+from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS, AUTHORIZED, BRAND_EXTRA
 from guides import GUIDES
 from content2 import SERVICES, INDUSTRIES
 from photos import PHOTO, photo_url
@@ -315,6 +315,8 @@ for b in B.values():
         mcap, mline, mrows = MODELS[b["slug"]]
         body += "\n" + table((mcap, ["Model or series", "What it is"], mrows), d) + f"\n<p>{mline}</p>"
     body += f"\n<h2>Where we supply {b['name']}</h2>\n<p>{rep_line(b)} Lines differ by state, so if yours is not listed, ask and we will point you to the right product.</p><p>Buying for a city, county or utility? If your purchasing rules need a letter confirming who represents {b['name']} in your state, for a quote file or a sole-source request, ask and we will send it.</p>" + terr_chips(b["terr"], d, cat[0] + "/")
+    extra = BRAND_EXTRA.get(b["slug"])
+    if extra: body += "".join(f"\n<h2>{t}</h2>\n" + blocks(bl, d) for t, bl in extra["sections"])
     sup = ["Selection and sizing for your liquid, flow and pressure, backed by [[services/hydraulic-system-analysis/|hydraulic system analysis]] where the system is the question"]
     if b["cat"] in ("pumps", "seals"): sup.append("[[services/pump-repair/|Repair]] with root cause failure analysis when something fails")
     if b["cat"] == "seals": sup.append("[[services/mechanical-seal-repair/|Seal repair and exchange programs]]")
@@ -323,6 +325,7 @@ for b in B.values():
     body += "\n<h2>Support that comes with it</h2>\n" + blocks([sup], d)
     if b["guides"]:
         body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in b["guides"]]], d)
+    if extra: body += "\n" + faq_html(extra["faq"], d)
     aside = cta(d, f"Get a {b['name']} quote", "Send the application or the part number. We size it, quote it and tell you the lead time.", "Request a quote", "quote", b["name"]) \
         + side_list(f"More {cat[2].lower()}", [(x["name"], f"manufacturers/{x['slug']}/") for x in B.values() if x["cat"] == b["cat"] and x is not b][:10], d)
     short = "AR, MD, VA, NC, SC" if len(b["terr"]) == 3 else terr_abbr(b["terr"])
@@ -331,7 +334,7 @@ for b in B.values():
     if len(title) > 62: title = f"{b['name']} {tn} | {short}"
     meta = f"{b['name']} {b['noun']} supplied and supported by Southern Design in {terr_h1(b['terr'])}. Request a quote or speak to a specialist."
     if len(meta) > 160: meta = meta.replace(" Request a quote or speak to a specialist.", " Request a quote.")
-    schema = [ORG, {"@type": "WebPage", "name": h1, "url": SITE + path, "about": {"@type": "Brand", "name": b["name"]}, "provider": ORG_REF}, crumbs_schema(crumbs)]
+    schema = [ORG, {"@type": "WebPage", "name": h1, "url": SITE + path, "about": {"@type": "Brand", "name": b["name"]}, "provider": ORG_REF}, crumbs_schema(crumbs)] + ([faq_schema(extra["faq"])] if extra else [])
     write(path, title, meta, inner(path, crumbs, h1, lede, body, aside, plate=brand_logo(b["slug"], b["name"], d)), schema, "Manufacturer", f"{b['name']} {b['noun']} distributor {terr_abbr(b['terr'])}")
 
 path = "manufacturers/"; crumbs = HOME_C + [("Products", "products/"), ("Manufacturers", path)]

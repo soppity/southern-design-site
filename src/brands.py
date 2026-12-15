@@ -142,13 +142,21 @@ MODELS = {
  "finish-thompson": ("Finish Thompson pump series and parts", "Send the model number from the pump's tag, or the liquid and duty. We quote the pump or the parts.", [
   ["DB series", "Sealless magnetic drive centrifugal pumps in polypropylene or PVDF, for corrosive liquids"],
   ["UC series", "ETFE-lined magnetic drive pumps built to ANSI dimensions, so they replace a sealed ANSI pump on the same baseplate"],
+  ["SP series", "Self-priming magnetic drive pumps, for lifting liquid from sumps and from tanks emptied over the top"],
+  ["VKC series", "Vertical sealless magnetic drive pumps in polypropylene or PVDF"],
+  ["AC series", "Compact centrifugal pumps in 316 stainless steel"],
+  ["Drum and barrel pumps", "Portable pumps for emptying drums and totes of acids, caustics and solvents"],
   ["FTI Air", "Air-operated double diaphragm pumps"],
   ["Pump parts", "Impellers, bushings, shafts, O-rings and drive magnets for installed pumps"],
  ]),
  "nibco": ("NIBCO valve series", "Send the figure number and size. We quote the valve and its lead time.", [
   ["LD-2000", "Lug-style butterfly valve in ductile iron"],
   ["WD-2000", "Wafer-style butterfly valve in ductile iron"],
-  ["Ball, gate, globe and check valves", "Send the figure number stamped on the valve or its tag"],
+  ["T-585-70", "Bronze full-port ball valve with threaded ends"],
+  ["F-617-O", "Iron gate valve with flanged ends"],
+  ["F-718-B", "Iron globe valve with flanged ends"],
+  ["F-918-B", "Iron swing check valve with flanged ends"],
+  ["Other ball, gate, globe and check valves", "Send the figure number stamped on the valve or its tag"],
  ]),
  "john-crane": ("John Crane seal types", "Send the seal type and size, or the pump make and model. We identify the seal and quote it.", [
   ["Type 1 and Type 2", "Elastomer bellows component seals, widely fitted to general-duty pumps"],
@@ -169,3 +177,35 @@ MODELS = {
 # Brands where Southern Design has confirmed it is the manufacturer's authorized distributor or representative.
 # Add a slug here once confirmed and the manufacturer page says "authorized distributor" in place of "represents".
 AUTHORIZED = set()
+
+# Extra sections and questions for manufacturer pages that sit on page 2 of Google
+BRAND_EXTRA = {
+ "nibco": dict(sections=[
+  ("Which NIBCO valve for which job", [
+   ["Butterfly valves: isolation and some throttling in larger lines. Compact and light for their size.", "Ball valves: fast quarter-turn shutoff in smaller lines.", "Gate valves: isolation, run fully open or fully closed. Not for throttling.", "Globe valves: throttling and flow regulation.", "Check valves: stop flow running backward when a pump stops."],
+   "If a check valve slams when the pump stops, the cause is usually the system. See the guide to [[problems/water-hammer-pulsation/|water hammer and pulsation]].",
+  ]),
+  ("How to read a NIBCO figure number", [
+   "The figure number is cast or stamped on the valve body or printed on its tag. The letter at the front gives the end connection: T is threaded, S is solder and F is flanged. The number that follows identifies the valve type and series. A T-585-70 and an S-585-70 are the same ball valve with different ends.",
+   "Send the full figure number and the size. If the tag is missing, send the valve type, size, end connection and the liquid, and we will match it.",
+  ]),
+ ], faq=[
+  ("Do you supply NIBCO valves to industrial plants?", "Yes. Southern Design supplies NIBCO butterfly, ball, gate, globe and check valves to plants and utilities in Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas."),
+  ("What do I need to send for a NIBCO valve quote?", "The figure number and size. For a new application, send the liquid, pressure, temperature, line size and how the valve will be operated."),
+  ("Can you replace another make of valve with a NIBCO valve?", "Usually. Send the make, figure number, size and end connection of the installed valve, and we will quote the NIBCO equivalent."),
+ ]),
+ "finish-thompson": dict(sections=[
+  ("Where Finish Thompson pumps fit", [
+   "Finish Thompson builds pumps for liquids that attack metal and that must not leak: acids, caustics, bleach, plating and etching chemicals, and waste treatment chemicals. A [[products/pumps/mag-drive-pumps/|magnetic drive pump]] has no shaft seal, so there is no seal to leak, flush or replace.",
+   ["DB series: non-metallic pumps for small and medium flows, such as transfer, recirculation and tank unloading.", "UC series: ETFE-lined pumps built to ANSI dimensions for process duty. One can replace a sealed ANSI pump without changing the pipework or baseplate.", "FTI Air and drum pumps: for moving chemicals out of drums and totes, and for duties with solids or dry running that do not suit a centrifugal pump."],
+   "Mag-drive pumps have limits. See [[problems/mag-drive-pump-failure/|why mag-drive pumps fail]] and the comparison of [[problems/mag-drive-vs-mechanical-seal-pump/|mag-drive and mechanically sealed pumps]].",
+  ]),
+  ("What to send for a pump or parts quote", [
+   ["For parts: the model and serial number from the pump's tag", "For a new pump: the liquid and its concentration, temperature, flow and head or pressure", "Any solids, and whether the pump could run dry", "The motor voltage and whether the area is classified as hazardous"],
+  ]),
+ ], faq=[
+  ("Do you supply Finish Thompson pumps and parts?", "Yes. Southern Design supplies Finish Thompson pumps and replacement parts in Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas."),
+  ("Can a Finish Thompson mag-drive pump run dry?", "Dry running damages most mag-drive pumps, because the pumped liquid lubricates the bushings. Some models can be supplied with bushings that tolerate short dry runs. Tell us if it is a risk, and consider a [[manufacturers/load-controls/|power monitor]] that stops the pump when it loses liquid."),
+  ("Will a Finish Thompson UC pump replace my sealed ANSI pump?", "In most cases, yes. The UC series is built to ANSI dimensions, so it fits the same baseplate and pipework. Send the existing pump's size and duty and we will confirm."),
+ ]),
+}
