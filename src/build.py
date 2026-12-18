@@ -1,5 +1,5 @@
 import re, json, os, shutil, html, csv, sys, hashlib
-from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS, AUTHORIZED, BRAND_EXTRA
+from brands import BRANDS, CATS, TERR, PUMP_TYPES, MODELS, AUTHORIZED, BRAND_EXTRA, NO_PAGE, PT_TEXT
 from guides import GUIDES
 from content2 import SERVICES, INDUSTRIES
 from photos import PHOTO, photo_url
@@ -255,6 +255,7 @@ def rows(items, depth):
 HOME_C = [("Home", "")]
 PT_SLUG = {p["pt"]: p["slug"] for p in PUMP_PAGES}
 def lower1(t): return t if t[:2].isupper() else t[0].lower() + t[1:]
+def mk_links(pt, sl): return PT_TEXT.get(pt) or ", ".join(f"[[manufacturers/{s}/|{B[s]['name']}]]" if s in B else NO_PAGE[s][0] for s in sl)
 def pt_link(pt): return f"[[products/pumps/{PT_SLUG[pt]}/|{pt}]]" if pt in PT_SLUG else pt
 # Title nouns follow what buyers search (OpenSEO, Nov 2026): "Cla-Val valves" 4,400/mo, "Graco pumps" 1,300, "Ebara pumps" 1,000,
 # "Sulzer pumps" 1,000, "Toshiba motors" 480 and "Toshiba VFD" 260, "Finish Thompson pumps" 320, "Hisco pumps" 210, "Trico oiler" 170.
@@ -358,7 +359,7 @@ for c, (cslug, cname, cnav) in CATS.items():
     body = ""
     members = [b for b in B.values() if b["cat"] == c]
     if c == "pumps":
-        body += table(("Pump types and who makes them", ["Pump type", "Manufacturers"], [[pt_link(t), ", ".join(f"[[manufacturers/{s}/|{B[s]['name']}]]" for s in sl)] for t, sl in PUMP_TYPES]), d)
+        body += table(("Pump types and who makes them", ["Pump type", "Manufacturers"], [[pt_link(t), mk_links(t, sl)] for t, sl in PUMP_TYPES]), d)
     if c == "valves": members = members + [B["richter"]]
     if c == "motors": members = members + [B["load-controls"]]
     if c == "seals": members = members + [B["safematic"]]
@@ -374,14 +375,17 @@ PT_MAKERS = dict(PUMP_TYPES)
 for p in PUMP_PAGES:
     path = f"products/pumps/{p['slug']}/"; d = 3
     crumbs = HOME_C + [("Products", "products/"), ("Pumps", "products/pumps/"), (p["nav"], path)]
-    makers = [B[x] for x in PT_MAKERS[p["pt"]]]
-    terr = sorted({t for m in makers for t in m["terr"]}, key=["ar", "md", "va"].index)
+    mslugs = PT_MAKERS[p["pt"]]
+    makers = [B[x] for x in mslugs if x in B]
+    terr = sorted({t for m in makers for t in m["terr"]}, key=["ar", "md", "va"].index) or ["ar", "md", "va"]
     hd = p.get("heads", ("How it works", "Where it fits", "Where it does not"))
     body = f"<h2>{hd[0]}</h2>\n<p>{links(p['how'], d)}</p>"
     if p.get("table"): body += "\n" + table(p["table"], d) + (f"\n<p>{links(p['table_note'], d)}</p>" if p.get("table_note") else "")
     body += f"\n<h2>{hd[1]}</h2>\n" + blocks([p["good"]], d)
     body += f"\n<h2>{hd[2]}</h2>\n" + blocks([p["limits"]], d)
-    body += f"\n<h2>{p.get('makers_h') or 'Who makes the ' + lower1(p['nav']) + ' we supply'}</h2>\n" + rows([(m["name"], f"manufacturers/{m['slug']}/", f"{m['line']} <em>{terr_tag(m['terr'])}</em>") for m in makers], d)
+    body += f"\n<h2>{p.get('makers_h') or 'Who makes the ' + lower1(p['nav']) + ' we supply'}</h2>\n" + (f"<p>{PT_TEXT[p['pt']]}</p>" if p["pt"] in PT_TEXT else '<ul class="rows">' + "".join(
+        (f'<li><b><a href="{href(d, "manufacturers/" + x + "/")}">{B[x]["name"]}</a></b><span>{B[x]["line"]} <em>{terr_tag(B[x]["terr"])}</em></span></li>' if x in B
+         else f'<li><b>{NO_PAGE[x][0]}</b><span>{NO_PAGE[x][1]}</span></li>') for x in mslugs) + "</ul>")
     body += "\n<h2>What to send for a quote</h2>\n" + blocks([p.get("quote", ["The liquid, its temperature, and any solids or chemicals in it", "The flow and pressure (or head) you need", "What it is replacing, with the nameplate if there is one", "How it runs: continuous, batch or standby, and anything that has failed before"])], d)
     body += "\n" + faq_html(p["faq"], d)
     body += "\n<h2>Related pump problems</h2>\n" + blocks([[f"[[problems/{x}/|{G[x]['h1']}]]" for x in p["guides"]]], d)

@@ -13,8 +13,8 @@ BRANDS = [
   ["Submersible dewatering pumps", "Submersible sump pumps"], [A], ["repair-or-replace-pump"]),
  ("fairbanks", "Fairbanks", "pumps", "pumps", "Heavy-duty vertical turbine and split case pumps.",
   ["Vertical turbine pumps", "Horizontal split case pumps", "Municipal water and wastewater duty"], [M], ["pump-cavitation", "pump-running-off-curve"]),
- ("finish-thompson", "Finish Thompson", "pumps", "mag-drive and AODD pumps", "ANSI-dimensional ETFE-lined mag-drive pumps, plus FTI Air air-operated double diaphragm pumps.",
-  ["ETFE-lined magnetic drive pumps, ANSI dimensional", "FTI Air air-operated double diaphragm (AODD) pumps", "Corrosive chemical transfer with no shaft seal to leak"], [A, M, V], ["mag-drive-pump-failure", "mag-drive-vs-mechanical-seal-pump", "water-hammer-pulsation"]),
+ ("finish-thompson", "Finish Thompson", "pumps", "chemical pumps", "Sealless mag-drive, self-priming, vertical and stainless steel centrifugal pumps, drum and barrel pumps, and FTI Air air-operated double diaphragm pumps.",
+  ["Sealless magnetic drive centrifugal pumps in polypropylene, PVDF and ETFE-lined ANSI-dimensional designs", "Self-priming magnetic drive pumps", "Vertical sealless pumps", "Stainless steel centrifugal pumps", "Drum and barrel pumps", "FTI Air air-operated double diaphragm (AODD) pumps"], [A, M, V], ["mag-drive-pump-failure", "mag-drive-vs-mechanical-seal-pump", "water-hammer-pulsation"]),
  ("graco", "Graco", "pumps", "diaphragm and peristaltic pumps", "Electric and air-operated diaphragm pumps and peristaltic pumps, including the Graco Quantm electric diaphragm range.",
   ["Air-operated double diaphragm pumps", "Graco Quantm electric diaphragm pumps", "Peristaltic (hose) pumps"], [A, M, V], ["water-hammer-pulsation"]),
  ("hisco", "Hisco", "pumps", "ANSI pumps and parts", "ANSI centrifugal pumps, including parts to fit Goulds, Flowserve and Summit pumps, plus self-priming trash pumps.",
@@ -87,20 +87,27 @@ PUMP_TYPES = [
  ("Air-operated and electric diaphragm pumps", ["graco", "finish-thompson", "nomad"]),
  ("Gear pumps", ["liquiflo"]),
  ("High-pressure reciprocating pumps", ["aplex"]),
- ("Submersible and self-priming pumps", ["ebara", "american-marsh", "hisco"]),
+ ("Submersible and self-priming pumps", ["ebara", "american-marsh", "hisco", "finish-thompson"]),
  ("Peristaltic pumps", ["graco"]),
- ("Mixers and agitators", ["lotus", "sulzer"]),
+ ("Mixers and agitators", ["milton-roy", "sulzer"]),
  # Category and application pages (long-tail research, December 2026). Makers are drawn from the types above.
  ("Positive displacement pumps", ["liquiflo", "graco", "finish-thompson", "nomad", "aplex"]),
  ("Chemical transfer pumps", ["finish-thompson", "richter", "graco", "liquiflo", "nomad"]),
  ("Metering pumps", ["liquiflo", "graco"]),
  ("ANSI pump replacement parts", ["hisco"]),
- # Added on the working assumption that Southern Design supplies these (to be confirmed, December 2026).
- ("Slurry pumps", ["graco", "nomad", "richter", "sulzer"]),
- ("Sanitary pumps", ["graco"]),
+ # Confirmed by Southern Design, December 2026: they supply slurry, sanitary and drum pumps and build pump skids.
+ ("Slurry pumps", ["graco", "nomad", "sulzer"]),
+ ("Sanitary pumps", ["q-pumps", "graco"]),
  ("Drum pumps", ["finish-thompson", "graco"]),
- ("Pump skids", ["liquiflo", "graco", "finish-thompson", "blacoh", "toshiba"]),
+ ("Pump skids", []),
 ]
+# Makers named in the pump type lists that do not have a manufacturer page yet: slug -> (name, one line).
+NO_PAGE = {
+ "milton-roy": ("Milton Roy", "Industrial mixers and agitators."),
+ "q-pumps": ("Q-Pumps", "Sanitary pumps for food, beverage and pharmaceutical plants."),
+}
+# Text shown in place of a list of makers, where Southern Design asked for it.
+PT_TEXT = {"Pump skids": "Custom engineered solutions for any pumping arrangement."}
 
 # Models and series buyers search by (keyword research, December 2026). Shown as a table on the manufacturer page.
 # For Southern Design to confirm: which of these they quote, and where parts and rebuild kits are supplied.
@@ -176,7 +183,8 @@ MODELS = {
 
 # Brands where Southern Design has confirmed it is the manufacturer's authorized distributor or representative.
 # Add a slug here once confirmed and the manufacturer page says "authorized distributor" in place of "represents".
-AUTHORIZED = set()
+# Confirmed by Southern Design's sales specialist, December 2026. Also named, with no page on the site yet: Q-Pumps, MRI, RMS.
+AUTHORIZED = {"richter", "finish-thompson", "american-marsh", "aurora", "hisco", "john-crane", "ppc", "trico"}
 
 # Extra sections and questions for manufacturer pages that sit on page 2 of Google
 BRAND_EXTRA = {
@@ -204,7 +212,7 @@ BRAND_EXTRA = {
    ["For parts: the model and serial number from the pump's tag", "For a new pump: the liquid and its concentration, temperature, flow and head or pressure", "Any solids, and whether the pump could run dry", "The motor voltage and whether the area is classified as hazardous"],
   ]),
  ], faq=[
-  ("Do you supply Finish Thompson pumps and parts?", "Yes. Southern Design supplies Finish Thompson pumps and replacement parts in Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas."),
+  ("Do you supply Finish Thompson pumps and parts?", "Yes. Southern Design is an authorized Finish Thompson distributor and supplies pumps and replacement parts in Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas."),
   ("Can a Finish Thompson mag-drive pump run dry?", "Dry running damages most mag-drive pumps, because the pumped liquid lubricates the bushings. Some models can be supplied with bushings that tolerate short dry runs. Tell us if it is a risk, and consider a [[manufacturers/load-controls/|power monitor]] that stops the pump when it loses liquid."),
   ("Will a Finish Thompson UC pump replace my sealed ANSI pump?", "In most cases, yes. The UC series is built to ANSI dimensions, so it fits the same baseplate and pipework. Send the existing pump's size and duty and we will confirm."),
  ]),

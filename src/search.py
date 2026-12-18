@@ -7,6 +7,7 @@ plus words that are matched but never shown: what the page covers, and the words
 build.py writes the result to site/assets/search.json. site.js fetches it the first time a search box is used."""
 import re
 from pumptypes import PUMP_PAGES
+from brands import NO_PAGE, PT_TEXT
 
 # Words buyers type that the page itself may not use. Only add a word where the page really answers it.
 SAID_AS = {
@@ -124,10 +125,10 @@ def build_index(B, GUIDES, SERVICES, INDUSTRIES, CATS, CAT_COPY, TERR, LOC, PUMP
     for pt, slugs in PUMP_TYPES:
         p = PT.get(pt)
         if p:
-            add(p["nav"], "Pump type", f"products/pumps/{p['slug']}/", "From " + ", ".join(B[s]["name"] for s in slugs),
+            add(p["nav"], "Pump type", f"products/pumps/{p['slug']}/", (PT_TEXT.get(pt) or "From " + ", ".join(B[s]["name"] if s in B else NO_PAGE[s][0] for s in slugs)),
                 " ".join([pt, p["query"].replace("/", " "), PUMP_TYPE_WORDS.get(pt, "")]), _plain([p["how"], p["good"], [q for q, _ in p["faq"]]]))
         else:
-            add(pt, "Pump type", "products/pumps/", "From " + ", ".join(B[s]["name"] for s in slugs), PUMP_TYPE_WORDS.get(pt, ""), browse=False)
+            add(pt, "Pump type", "products/pumps/", (PT_TEXT.get(pt) or "From " + ", ".join(B[s]["name"] if s in B else NO_PAGE[s][0] for s in slugs)), PUMP_TYPE_WORDS.get(pt, ""), browse=False)
 
     for s in SERVICES:
         add(s["nav"], "Service", f"services/{s['slug']}/", s["lede"], " ".join([s["h1"], SAID_AS.get(s["slug"], "")]),
