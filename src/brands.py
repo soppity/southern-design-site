@@ -156,6 +156,13 @@ MODELS = {
   ["FTI Air", "Air-operated double diaphragm pumps"],
   ["Pump parts", "Impellers, bushings, shafts, O-rings and drive magnets for installed pumps"],
  ]),
+ "trico": ("Trico products", "Send the part number, or the equipment and what you want to protect. We quote the product and its lead time.", [
+  ["Opto-Matic oilers", "Constant level oilers that hold the oil in a bearing housing at the right level"],
+  ["Watchdog desiccant breathers", "Breathers that dry and filter the air drawn into a bearing housing, gearbox or reservoir"],
+  ["Sight glasses and oil level indicators", "A clear view of the oil's level and condition without opening the housing"],
+  ["Spectrum oil containers", "Colour-coded containers that keep each lubricant clean and stop them being mixed up"],
+  ["Grease and oil dispensers", "Automatic lubricators that feed a measured amount to a bearing"],
+ ]),
  "nibco": ("NIBCO valve series", "Send the figure number and size. We quote the valve and its lead time.", [
   ["LD-2000", "Lug-style butterfly valve in ductile iron"],
   ["WD-2000", "Wafer-style butterfly valve in ductile iron"],
@@ -201,6 +208,36 @@ BRAND_EXTRA = {
   ("Do you supply NIBCO valves to industrial plants?", "Yes. Southern Design supplies NIBCO butterfly, ball, gate, globe and check valves to plants and utilities in Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas."),
   ("What do I need to send for a NIBCO valve quote?", "The figure number and size. For a new application, send the liquid, pressure, temperature, line size and how the valve will be operated."),
   ("Can you replace another make of valve with a NIBCO valve?", "Usually. Send the make, figure number, size and end connection of the installed valve, and we will quote the NIBCO equivalent."),
+ ]),
+ "trico": dict(sections=[
+  ("What a constant level oiler does", [
+   "A bearing housing needs its oil at one level. Too low and the bearing runs short of oil. Too high and the oil churns, heats up and leaks past the seals. A constant level oiler holds a reserve of oil in a reservoir beside the housing and feeds it in as the level drops, so the level stays where it was set.",
+   "The level has to be set correctly when the oiler is fitted. A wrongly set oiler is a common cause of the bearing failures described in [[problems/pump-bearing-failure/|why pump bearings fail early]].",
+  ]),
+  ("Keeping water and dirt out of the oil", [
+   "A bearing housing breathes. As it warms and cools, it draws in air, and with it moisture and dust. A desiccant breather dries and filters that air. Used with a [[manufacturers/inpro-seal/|bearing isolator]] on the shaft, it keeps the oil clean for much longer.",
+   ["Fit a breather wherever a housing or reservoir has an open vent.", "Change it when the desiccant changes colour.", "Use a sight glass to check for water and darkened oil at a glance."],
+  ]),
+ ], faq=[
+  ("Are you an authorized Trico distributor?", "Yes. Southern Design is an authorized Trico distributor in Arkansas, Maryland, DC, Delaware, Virginia and the Carolinas."),
+  ("What is a constant level oiler?", "A reservoir fitted beside a bearing housing that tops up the oil automatically, so the oil stays at the level the bearing needs."),
+  ("How often should a desiccant breather be changed?", "When the desiccant has changed colour through most of its depth. How long that takes depends on the humidity and how much the equipment breathes."),
+ ]),
+ "fairbanks": dict(sections=[
+  ("Fairbanks, Fairbanks Morse and Fairbanks Nijhuis", [
+   "These are the same pump line. The pumps were sold for many years as Fairbanks Morse pumps and are now made by Pentair as Fairbanks Nijhuis. A nameplate that reads Fairbanks Morse belongs to this line.",
+  ]),
+  ("Where Fairbanks pumps are used", [
+   ["Vertical turbine pumps: wells, river and reservoir intakes, plant water supply and cooling water", "Horizontal split case pumps: municipal water distribution, plant water and other large clean-water flows", "Municipal water and wastewater stations, where a pump is expected to run for decades"],
+   "See [[products/pumps/vertical-turbine-split-case-pumps/|vertical turbine and split case pumps]] for how each type works.",
+  ]),
+  ("What to send for a pump or parts quote", [
+   ["For parts or a replacement: the nameplate data, including the model, size and serial number", "For a new pump: the flow and head, the liquid and its temperature", "For a vertical turbine pump: the depth to the water, the sump or well dimensions and the discharge arrangement", "The motor voltage and any specification the pump must meet"],
+  ]),
+ ], faq=[
+  ("Is Fairbanks Morse the same as Fairbanks Nijhuis?", "Yes, for pumps. The Fairbanks Morse pump line is now made by Pentair under the Fairbanks Nijhuis name."),
+  ("Can you help with an older Fairbanks Morse pump?", "Send the nameplate data and we will tell you what can be supplied for it, and whether repair or replacement makes more sense."),
+  ("Where do you supply Fairbanks pumps?", "In Maryland, Washington DC and Delaware."),
  ]),
  "finish-thompson": dict(sections=[
   ("Where Finish Thompson pumps fit", [
