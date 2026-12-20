@@ -383,6 +383,8 @@ for p in PUMP_PAGES:
     if p.get("table"): body += "\n" + table(p["table"], d) + (f"\n<p>{links(p['table_note'], d)}</p>" if p.get("table_note") else "")
     body += f"\n<h2>{hd[1]}</h2>\n" + blocks([p["good"]], d)
     body += f"\n<h2>{hd[2]}</h2>\n" + blocks([p["limits"]], d)
+    for m in p.get("more", []):  # (heading, [paragraphs and lists]) or a table: (caption, [headers], [rows])
+        body += "\n" + (table(m, d) if len(m) == 3 else f"<h2>{m[0]}</h2>\n" + blocks(m[1], d))
     body += f"\n<h2>{p.get('makers_h') or 'Who makes the ' + lower1(p['nav']) + ' we supply'}</h2>\n" + (f"<p>{PT_TEXT[p['pt']]}</p>" if p["pt"] in PT_TEXT else '<ul class="rows">' + "".join(
         (f'<li><b><a href="{href(d, "manufacturers/" + x + "/")}">{B[x]["name"]}</a></b><span>{B[x]["line"]} <em>{terr_tag(B[x]["terr"])}</em></span></li>' if x in B
          else f'<li><b>{NO_PAGE[x][0]}</b><span>{NO_PAGE[x][1]}</span></li>') for x in mslugs) + "</ul>")
