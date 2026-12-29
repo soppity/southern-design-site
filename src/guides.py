@@ -134,8 +134,8 @@ dict(
 dict(
  slug="pump-running-off-curve",
  h1="Is your pump running off its curve? How to tell and what to do",
- title="Pump Curve and BEP: Is Your Pump Running Off Its Curve?",
- meta="A pump run far from its best efficiency point bends its shaft and wears out seals and bearings. How to find the operating point and bring it back.",
+ title="Pump BEP: How to Tell If a Pump Is Running Off Its Curve",
+ meta="What best efficiency point (BEP) means, the signs of a pump running left or right of it, how to find the operating point in four steps, and how to bring it back.",
  query="pump curve / best efficiency point",
  nav="Pump running off its curve",
  short="A centrifugal pump is designed to run near its best efficiency point (BEP). Run it well to the left or right of that point and the hydraulic forces on the impeller rise sharply, bending the shaft and overloading the seal and bearings. If the same pump keeps needing seals or bearings, find out where it actually operates before replacing parts again.",
@@ -176,8 +176,8 @@ dict(
 dict(
  slug="pump-bearing-failure",
  h1="Why pump bearings fail early, and how to make them last",
- title="Why Pump Bearings Fail Early and How to Stop It",
- meta="Pump bearings rarely wear out. They fail from contaminated or wrong lubricant and from loads they were not chosen for. What the bearing and the oil tell you.",
+ title="Pump Bearing Failure: Causes, Signs and How to Stop It",
+ meta="The causes of pump bearing failure: water or dirt in the oil, wrong lubricant, misalignment and running off the curve. What the bearing and the oil tell you.",
  query="pump bearing failure causes",
  nav="Pump bearings failing early",
  short="Pump bearings rarely wear out from age. They fail early because the lubricant is contaminated, the wrong type or the wrong amount, or because the bearing is carrying loads it was not selected for: misalignment, imbalance, or hydraulic forces from running off the pump curve. Keep the oil clean, dry and at the right level, correct the loads, and most early bearing failures stop.",
@@ -295,8 +295,8 @@ dict(
 dict(
  slug="mag-drive-pump-failure",
  h1="Why mag-drive pumps fail: dry running, decoupling and solids",
- title="Why Mag-Drive Pumps Fail: Dry Running, Decoupling",
- meta="Magnetic drive pumps have no seal to leak, but they fail from dry running, low flow, decoupling and solids. How to recognize each and protect the pump.",
+ title="Mag-Drive Pump Failure: Causes and How to Prevent It",
+ meta="Why magnetic drive pumps fail: dry running, low flow, decoupling and solids. A table of what you find inside the pump and what caused it, and how to prevent each.",
  query="why do mag drive pumps fail",
  nav="Mag-drive pump failures",
  short="Magnetic drive pumps have no shaft seal to leak, but they rely on the pumped liquid to cool and lubricate their internal bushings. Most mag-drive failures come from running dry, running at too little flow, decoupling the magnets under excess torque, or passing solids through close internal clearances. Most are preventable with a power monitor and correct sizing for the liquid's specific gravity and viscosity.",
@@ -551,8 +551,8 @@ dict(
 dict(
  slug="mechanical-seal-cross-reference",
  h1="Mechanical seal cross reference: how to identify a replacement seal",
- title="Mechanical Seal Cross Reference: Find a Replacement",
- meta="How to cross reference a mechanical seal: by pump model, by John Crane type number, or by shaft size and materials. What to measure and what to send.",
+ title="Mechanical Seal Cross Reference: Find the Equivalent Seal",
+ meta="Cross reference a mechanical seal three ways: by pump model, by John Crane or U.S. Seal type number, or by measuring the old seal. What to measure and what to send.",
  query="mechanical seal cross reference / us seal cross reference",
  nav="Seal cross reference",
  short="A replacement mechanical seal is identified in one of three ways, in this order: the pump maker's part number or the pump model, the seal type and size (John Crane type numbers are the common language), or measurements taken from the old seal and the pump. Type alone is not enough. The shaft size, the face and elastomer materials, and the seat style also have to match the pump and the liquid.",
